@@ -12,10 +12,10 @@ In this page we'll show you how you can include the styles from Bootstrap to you
 
   ```ts
    export const NPM_DEPENDENCIES = [
-    { src: 'systemjs/dist/system-polyfills.js', dest: LIB_DEST },
-    //..
-    { src: 'bootstrap/dist/css/bootstrap.min.css', inject: true, dest: CSS_DEST },
-    // ...
-    { src: 'my-library/dist/bundle.js', inject: true, dest: LIB_DEST }
+      { src: 'systemjs/dist/system-polyfills.js', dest: LIB_DEST },
+      //..
+      { src: 'bootstrap/dist/css/bootstrap.min.css', inject: true, dest: CSS_DEST },
+      // ...
+      { src: 'my-library/dist/bundle.js', inject: true, dest: LIB_DEST }
   ];
   ```
