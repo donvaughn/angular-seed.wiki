@@ -1,12 +1,12 @@
 In his example we'll show how you can add `angular2-jwt` to the `angular2-seed`.
 
-1. Install the npm dependency.
+*. Install the npm dependency.
 
 ```bash
 npm install angular2-jwt --save
 ```
 
-2. Reference the dependency inside of any TypeScript file part of the project.
+*. Reference the dependency inside of any TypeScript file part of the project.
 
 Inside `about.ts` use:
 
