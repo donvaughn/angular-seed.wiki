@@ -1,4 +1,4 @@
-Howdy! Wellcome to the angular2-seed project! You can enjoy its features:
+Howdy! Welcome to the angular2-seed project! You can enjoy its features:
 
 - Ready to go, statically typed build system using gulp for working with TypeScript.
 - Production and development builds.
@@ -7,7 +7,7 @@ Howdy! Wellcome to the angular2-seed project! You can enjoy its features:
 - Development server with Livereload.
 - Experimental hot loading support.
 - Following the best practices for your application’s structure.
-- Manager of your type definitions using tsd.
+- Manager of your type definitions using typings.
 - Basic Service Worker, which implements "Cache then network strategy".
 
 If you want to know how to customize it further, take a look at the following wiki articles:
