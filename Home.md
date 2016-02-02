@@ -7,7 +7,7 @@ Howdy! Welcome to the angular2-seed project! You can enjoy its features:
 - Development server with Livereload.
 - Experimental hot loading support.
 - Following the best practices for your application’s structure.
-- Manager of your type definitions using typings.
+- Manager of your type definitions using [typings](https://github.com/typings/typings).
 - Basic Service Worker, which implements "Cache then network strategy".
 
 If you want to know how to customize it further, take a look at the following wiki articles:
