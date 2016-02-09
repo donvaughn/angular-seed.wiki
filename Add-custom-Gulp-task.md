@@ -12,6 +12,12 @@ In this example we are going to add SASS support to the seed's dev build:
   # Note: typings MUST be installed as global
   typings install --ambient gulp-sass --save
   ```
+  or with your local typings
+  ```bash
+  cd node_modules/.bin/
+  typings install --ambient gulp-sass --save
+  cd ../..
+  ```
 
 3. Add SASS task at `./tools/tasks/build.sass.dev.ts`:
 
