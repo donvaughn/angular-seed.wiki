@@ -9,8 +9,8 @@ In this example we are going to add SASS support to the seed's dev build:
 2. Add type definitions:
 
   ```bash
-  # Note: tsd MUST be installed as global
-  tsd install gulp-sass --save
+  # Note: typings MUST be installed as global
+  typings install --ambient gulp-sass --save
   ```
 
 3. Add SASS task at `./tools/tasks/build.sass.dev.ts`:
