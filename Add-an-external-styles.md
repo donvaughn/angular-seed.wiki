@@ -3,7 +3,7 @@ In this page we'll show you how you can include the styles from Bootstrap to you
 1. Install bootstrap.
 
   ```bash
-  npm install boootstrap --save
+  npm install bootstrap --save
   ```
 
 2. Declare the `bootstrap.css` file as injectable.
