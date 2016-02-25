@@ -8,10 +8,10 @@ In this page we'll show you how you can include the styles from Bootstrap to you
 
 2. Declare the `bootstrap.css` file as injectable.
 
-  Inside `./tools/config.ts`, change `NPM_DEPENDENCIES` to:
+  Inside `./tools/config.ts`, change `DEV_NPM_DEPENDENCIES` and `PROD_NPM_DEPENDENCIES` to add:
 
   ```ts
-   export const NPM_DEPENDENCIES = [
+   export const *_NPM_DEPENDENCIES = [
       { src: 'systemjs/dist/system-polyfills.js', dest: LIB_DEST },
       //..
       { src: 'bootstrap/dist/css/bootstrap.min.css', inject: true, dest: CSS_DEST },
