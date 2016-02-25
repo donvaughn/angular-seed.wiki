@@ -26,8 +26,7 @@ For this purpose, you can go through the following steps:
       return gulp
         .src(getFonts().map(r => r.src))
         .pipe(gulp.dest(FONTS_DEST));
-      }
-    };
+    }
   };
   ```
 
