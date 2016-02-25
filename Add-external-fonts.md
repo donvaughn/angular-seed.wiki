@@ -8,7 +8,7 @@ For this purpose, you can go through the following steps:
   export const FONTS_DEST = `${APP_DEST}/fonts`;
   export const PROD_NPM_DEPENDENCIES: IDependency[] = normalizeDependencies([
     // ...
-    { src: "bootstrap/dist/fonts/**", inject: false, dest: FONTS_DEST }
+    { src: 'bootstrap/dist/fonts/**', inject: false, dest: FONTS_DEST }
   ]);
   ```
 
@@ -26,7 +26,7 @@ For this purpose, you can go through the following steps:
       return gulp
         .src(getFonts().map(r => r.src))
         .pipe(gulp.dest(FONTS_DEST));
-    }
-  };
+    };
+  }
   ```
 
