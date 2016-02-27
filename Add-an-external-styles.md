@@ -26,7 +26,6 @@ Each entry of the `NPM_DEPENDENCIES` should follow this interface:
 interface InjectableDependency {
   src: string;
   inject: string | boolean;
-  dest?: string;
 }
 ```
 
