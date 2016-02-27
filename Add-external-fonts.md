@@ -6,27 +6,38 @@ For this purpose, you can go through the following steps:
 
   ```ts
   export const FONTS_DEST = `${APP_DEST}/fonts`;
-  export const PROD_NPM_DEPENDENCIES: IDependency[] = normalizeDependencies([
-    // ...
-    { src: 'bootstrap/dist/fonts/**', inject: false, dest: FONTS_DEST }
-  ]);
+  export const FONTS_SRC =[
+    'node_modules/bootstrap/dist/fonts/**'
+  ];
   ```
 
-2. For the production build, in 'build.fonts.prod' task:
+2. For the production build, create a file `./tools/tasks/build.fonts.prod.ts`:
 
   ```ts
   import {join} from 'path';
-  import {PROD_DEPENDENCIES, FONTS_DEST} from '../config';
+  import {FONTS_SRC, FONTS_DEST} from '../config';
 
   export = function buildFonts(gulp, plugins) {
-    function getFonts() {
-      return PROD_DEPENDENCIES.filter(d => /\.(ttf|svg|otf|eot|woff|woff2)$/.test(d.src));
-    }
     return function () {
       return gulp
-        .src(getFonts().map(r => r.src))
+        .src(FONTS_SRC)
         .pipe(gulp.dest(FONTS_DEST));
     };
   }
   ```
 
+3. In `gulpfile.ts`
+
+```ts
+gulp.task('build.prod', done =>
+  runSequence('clean.prod',
+              'tslint',
+              'build.assets.prod',
+              'build.fonts.prod',    // Added task;
+              'build.html_css.prod',
+              'build.js.prod',
+              'build.bundles',
+              'build.bundles.app',
+              'build.index.prod',
+              done));
+```
