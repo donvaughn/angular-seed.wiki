@@ -28,16 +28,16 @@ For this purpose, you can go through the following steps:
 
 3. In `gulpfile.ts`
 
-```ts
-gulp.task('build.prod', done =>
-  runSequence('clean.prod',
-              'tslint',
-              'build.assets.prod',
-              'build.fonts.prod',    // Added task;
-              'build.html_css.prod',
-              'build.js.prod',
-              'build.bundles',
-              'build.bundles.app',
-              'build.index.prod',
-              done));
-```
+  ```ts
+  gulp.task('build.prod', done =>
+    runSequence('clean.prod',
+                'tslint',
+                'build.assets.prod',
+                'build.fonts.prod',    // Added task;
+                'build.html_css.prod',
+                'build.js.prod',
+                'build.bundles',
+                'build.bundles.app',
+                'build.index.prod',
+                done));
+  ```
