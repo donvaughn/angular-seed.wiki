@@ -54,21 +54,3 @@ In this example we are going to add SASS support to the seed's dev build:
   ...
 
   ```
-
-5. Modify `build.assets.dev.ts` to skip copying `.scss` files:
-
-```ts
-...
-export = function buildAssetsDev(gulp, plugins) {
-  return function () {
-    return gulp.src([
-        join(APP_SRC, '**'),
-        '!' + join(APP_SRC, '**', '*.ts'),
-        // Don't copy '.scss' files
-        '!' + join(APP_SRC, '**', '*.scss')
-        // ---
-      ])
-      .pipe(gulp.dest(APP_DEST));
-  };
-}
-```
