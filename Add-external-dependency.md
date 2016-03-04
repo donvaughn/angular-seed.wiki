@@ -8,7 +8,7 @@ In his example we'll show how you can add `angular2-jwt` to the `angular2-seed`.
 
 2. Reference the dependency inside of any TypeScript file part of the project.
 
-  Inside `about.ts` use:
+  Inside `src/about/components/about.component.ts` use:
 
   ```ts
   import * as jwt from 'angular2-jwt/angular2-jwt';
