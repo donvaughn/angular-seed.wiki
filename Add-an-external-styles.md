@@ -6,21 +6,20 @@ In this page we'll show you how you can include the styles from Bootstrap to you
   npm install bootstrap --save
   ```
 
-2. Declare the `bootstrap.css` file as injectable.
+2. Declare the `bootstrap.min.css` and `bootstrap.min.js` file as injectable.
 
-  Inside `./tools/config.ts`, change `DEV_NPM_DEPENDENCIES` and `PROD_NPM_DEPENDENCIES` to add:
+  Inside `./tools/config/project.config.ts`, change `additional_deps` to add:
 
   ```ts
-   export const *_NPM_DEPENDENCIES = [
-      { src: 'systemjs/dist/system-polyfills.js' },
-      //..
-      { src: 'bootstrap/dist/css/bootstrap.min.css', inject: true },
-      // ...
-      { src: 'my-library/dist/bundle.js', inject: true }
-  ];
+    let additional_deps = [
+      // {src: 'jquery/dist/jquery.min.js', inject: 'libs'},
+      // {src: 'lodash/lodash.min.js', inject: 'libs'},
+      {src: 'bootstrap/dist/js/bootstrap.min.js', inject: 'libs'},
+      {src: 'bootstrap/dist/css/bootstrap.min.css', inject: true}, // inject into css section
+    ];
   ```
 
-Each entry of the `NPM_DEPENDENCIES` should follow this interface:
+Each entry of the `additional_deps` should follow this interface:
 
 ```ts
 interface InjectableDependency {
