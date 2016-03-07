@@ -16,6 +16,6 @@ In his example we'll show how you can add `angular2-jwt` to the `angular2-seed`.
   console.log(jwt.AuthConfig);
   ```
 
-For such library you don't need `NPM_DEPENDENCIES`, since in `dev` it is loaded with SystemJS, and in production _browserify_ will bundle it based in the reference in `about.ts`.
+For such library you don't need `NPM_DEPENDENCIES`, since in `dev` it is loaded with SystemJS, and in production _browserify_ will bundle it based in the reference in `about.component.ts`.
 
 
