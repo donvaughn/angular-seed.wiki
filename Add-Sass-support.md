@@ -68,44 +68,8 @@ function mapPath(dep: any) {
 }
 ...
 ```
-5. Open `gulpfile.ts` and edit it like this:
 
- ```js
-...
-// --------------
-// Build dev.
-gulp.task('build.dev', (done: any) =>
-  runSequence('clean.dev',
-              'tslint',
-              'css-lint',
-              'build.assets.dev',
-              // 'build.html_css', // the old css task we no longer need
-              'build.html_scss', // the task we created
-              'build.js.dev',
-              'build.index.dev',
-              done));
-...
-// --------------
-// Build prod.
-gulp.task('build.prod', (done: any) =>
-  runSequence('clean.prod',
-              'tslint',
-              'css-lint',
-              'build.assets.prod',
-              // 'build.html_css', // the old css task we no longer need
-              'build.html_scss', // the task we created
-              'copy.js.prod',
-              'build.js.prod',
-              'build.bundles',
-              'build.bundles.app',
-              'build.index.prod',
-              done));
-...
-```
-
-6. Rename all `.css` files to `.scss`. Keep in mind non component scoped scss files should be included in `src/assets/main.scss`
-
-7. Copy `tools/tasks/seed/css-lint.ts` to `tools/tasks/project/scss-lint.ts` and edit it like this:
+5. Copy `tools/tasks/seed/css-lint.ts` to `tools/tasks/project/scss-lint.ts` and edit it like this:
 
  ```js
 ...
@@ -132,6 +96,47 @@ function getExternalScss() {
 
 export = () => merge(lintComponentScss(), lintExternalScss());
 ```
+
+6. Open `gulpfile.ts` and edit it like this:
+
+ ```js
+...
+// --------------
+// Build dev.
+gulp.task('build.dev', (done: any) =>
+  runSequence('clean.dev',
+              'tslint',
+              // 'css-lint', // the old css task we no longer need
+              'scss-lint', // the task we created
+              'build.assets.dev',
+              // 'build.html_css', // the old css task we no longer need
+              'build.html_scss', // the task we created
+              'build.js.dev',
+              'build.index.dev',
+              done));
+...
+// --------------
+// Build prod.
+gulp.task('build.prod', (done: any) =>
+  runSequence('clean.prod',
+              'tslint',
+              // 'css-lint', // the old css task we no longer need
+              'scss-lint', // the task we created
+              'build.assets.prod',
+              // 'build.html_css', // the old css task we no longer need
+              'build.html_scss', // the task we created
+              'copy.js.prod',
+              'build.js.prod',
+              'build.bundles',
+              'build.bundles.app',
+              'build.index.prod',
+              done));
+...
+```
+
+7. Rename all `.css` files to `.scss`. Keep in mind non component scoped scss files should be included in `src/assets/main.scss`
+
+
 
 As a side note, if you want to include something from node_modules you can do it like this.
 
