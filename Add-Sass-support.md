@@ -105,6 +105,33 @@ gulp.task('build.prod', (done: any) =>
 
 6. Rename all `.css` files to `.scss`. Keep in mind non component scoped scss files should be included in `src/assets/main.scss`
 
+7. Copy `tools/tasks/seed/css-lint.ts` to `tools/tasks/project/scss-lint.ts` and edit it like this:
+
+ ```js
+...
+// basically you can replace everything from lintComponentCss with this code
+function lintComponentScss() {
+  return gulp.src([
+      join(APP_SRC, '**', '*.scss'),
+      '!' + join(APP_SRC, 'assets', '**', '*.scss')
+    ])
+    .pipe(isProd ? plugins.cached('css-lint') : plugins.util.noop())
+    .pipe(plugins.postcss(processors));
+}
+
+function lintExternalScss() {
+  return gulp.src(getExternalScss().map(r => r.src))
+    .pipe(isProd ? plugins.cached('scss-lint') : plugins.util.noop())
+    .pipe(plugins.postcss(processors));
+}
+
+function getExternalScss() {
+  return APP_ASSETS.filter(d => /\.scss/.test(d.src) && !d.vendor);
+}
+
+
+export = () => merge(lintComponentScss(), lintExternalScss());
+```
 
 As a side note, if you want to include something from node_modules you can do it like this.
 
