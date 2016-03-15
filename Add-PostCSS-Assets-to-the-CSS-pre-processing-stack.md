@@ -12,7 +12,7 @@ In his example we'll show how you can add `postcss-assets` to the `angular2-seed
   node_modules/.bin/typings search --ambient postcss-assets
   ```
 
-  Most likely you will see `No results found searching ambient definitions` as a response. Well yeah, that's a boomer, as of now we have to write it ourselves. Create `postcss-aseets.d.ts` file under `/tools/manual_typings` with this content:
+  Most likely you will see `No results found searching ambient definitions` as a response. Well yeah, that's a boomer, as of now we have to write it ourselves. Create `postcss-assets.d.ts` file under `/tools/manual_typings` with this content:
   ``` js
 declare module 'postcss-assets' {
 
