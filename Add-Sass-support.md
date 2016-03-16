@@ -44,7 +44,15 @@ function getExternalScss() {
 export = () => merge(processComponentScss(), prepareTemplates(), processExternalScss());
 ```
 
-3. Open `tools/config/project.config.ts` and add this: `this.CSS_PROD_BUNDLE = 'main.css';` anywhere in the constructor.
+3. Open `tools/config/project.config.ts` and add this: `this.CSS_PROD_BUNDLE = 'main.css';` anywhere in the constructor, and edit it like this:
+```js
+    this.APP_ASSETS = [
+      //...
+      // { src: `${this.ASSETS_SRC}/main.css`, inject: true }, // the old css file
+      { src: `${this.ASSETS_SRC}/main.scss`, inject: true }, // renamed SASS file
+    ];
+```
+
 4. Copy `tools/tasks/seed/build.index.dev.ts` to `tools/tasks/project/build.index.dev.ts` and edit it like this:
 
  ```js
