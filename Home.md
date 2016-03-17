@@ -14,6 +14,5 @@ If you want to know how to customize it further, take a look at the following wi
 
 - [Add external dependency](https://github.com/mgechev/angular2-seed/wiki/Add-external-dependency)
 - [Add an external styles](https://github.com/mgechev/angular2-seed/wiki/Add-an-external-styles)
-- [Add custom Gulp task](https://github.com/mgechev/angular2-seed/wiki/Add-custom-Gulp-task)
 - [Add external fonts](https://github.com/mgechev/angular2-seed/wiki/Add-external-fonts)
 - [Add a Proxy to browsersync](https://github.com/mgechev/angular2-seed/wiki/Add-a-Proxy-to-browsersync)
