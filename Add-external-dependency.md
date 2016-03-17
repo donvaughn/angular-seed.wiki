@@ -1,4 +1,4 @@
-In his example we'll show how you can add `angular2-jwt` to the `angular2-seed`.
+Quick example: in this example we'll show how you can add `angular2-jwt` to the `angular2-seed`.
 
 1. Install the npm dependency.
 
@@ -18,4 +18,47 @@ In his example we'll show how you can add `angular2-jwt` to the `angular2-seed`.
 
 For such library you don't need `NPM_DEPENDENCIES`, since in `dev` it is loaded with SystemJS, and in production _browserify_ will bundle it based in the reference in `about.component.ts`.
 
+If you are going to import modules via SystemJS, which is typically the case, you must edit its configuration for the desired module and eventually all its dependencies.
 
+The typical steps are (using `angular2-jwt` as a sample):
+
+(1) install the package via NPM: 
+
+```bash
+npm install --save angular2-jwt
+```
+
+(2) in `project.config.ts`, add to the end of the constructor code:
+
+```typescript
+(<any>this.SYSTEM_CONFIG_DEV.paths)['angular2-jwt'] =
+        `${this.APP_BASE}node_modules/angular2-jwt/angular2-jwt`;
+```
+
+(please notice the cast to `any` to avoid TS compile errors). This effectively adds a property named `angular2-jwt` to the options object used to configure SystemJS, whose value is a path to the target module. Note that the `APP_BASE` variable can be used to represent the base path of the seed (the one immediately above `node_modules`).
+
+(3) in `main.ts`, add the required dependency injection support. For `angular2-jwt` we typically need to inject `AuthHttp` (remember to import HTTP_PROVIDERS too!):
+
+```typescript
+    import {Http, HTTP_PROVIDERS} from 'angular2/http';
+    import {AuthHttp, AuthConfig} from 'angular2-jwt';
+    //...
+    bootstrap(AppComponent, [
+      ROUTER_PROVIDERS,
+      HTTP_PROVIDERS,
+      provide(APP_BASE_HREF, { useValue: '<%= APP_BASE %>' }),
+      provide(AuthHttp, {
+          useFactory: (http: Http) => {
+            return new AuthHttp(new AuthConfig(), http);
+          },
+          deps: [Http]
+      }),
+    ]);
+```
+
+(4) usage example:
+
+```typescript
+import {AuthHttp} from 'angular2-jwt/angular2-jwt';
+//... use in your code ...
+```
