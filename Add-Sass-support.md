@@ -46,7 +46,10 @@ function getExternalScss() {
 export = () => merge(processComponentScss(), prepareTemplates(), processExternalScss());
 ```
 
-3. Open `tools/config/project.config.ts` and add this: `this.CSS_PROD_BUNDLE = 'main.css';` anywhere in the constructor and edit it like this:
+3. In `tools/config/project.config.ts` 
+
+- add: `this.CSS_PROD_BUNDLE = 'main.css';` anywhere; and
+- in the constructor, edit it like this:
 
   ```js
   this.APP_ASSETS = [
