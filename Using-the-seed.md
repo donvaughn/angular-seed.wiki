@@ -8,6 +8,8 @@ At the moment there's work in progress on a CLI tool which will help you with sc
 
 ## Build
 
+**Note that in case you modify tasks/config/utils which belong to any seed directory will lead to harder update to newer versions of the project.**
+
 One of the greatest benefits of the angular2-seed is its modularity. The project allows you to create your application and once you find out that you want to update its base (i.e. the seed you have used), you can do that without much effort.
 
 ### Config
