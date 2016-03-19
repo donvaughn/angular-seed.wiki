@@ -10,7 +10,7 @@ In this guide, we add sass support to the stack.
 
  ```js
 ...
-import {APP_ASSETS, APP_SRC, TMP_DIR, CSS_DEST, APP_DEST, BROWSER_LIST, ENV} from '../../config';
+import {DEPENDENCIES, APP_SRC, TMP_DIR, CSS_DEST, APP_DEST, BROWSER_LIST, ENV} from '../../config';
 ...
 // basically you can overwrite everything from processComponentCss with the contents below
 function processComponentScss() {
@@ -39,7 +39,7 @@ function processExternalScss() {
 }
 
 function getExternalScss() {
-  return APP_ASSETS.filter(d => /\.scss$/.test(d.src));
+  return DEPENDENCIES.filter(d => /\.scss$/.test(d.src));
 }
 
 
