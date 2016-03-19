@@ -104,7 +104,7 @@ function lintExternalScss() {
 }
 
 function getExternalScss() {
-  return APP_ASSETS.filter(d => /\.scss/.test(d.src) && !d.vendor);
+  return DEPENDENCIES.filter(d => /\.scss/.test(d.src) && !d.vendor);
 }
 
 
