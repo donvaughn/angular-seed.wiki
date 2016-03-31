@@ -35,6 +35,21 @@ SYSTEM_CONFIG_DEV = {
 };
 ```
 
+and the systemjs builder config as follows:
+
+```ts
+SYSTEM_BUILDER_CONFIG = {
+  defaultJSExtensions: true,
+  paths: {
+    [`${this.TMP_DIR}/*`]: `${this.TMP_DIR}/*`,
+    'rxjs/*': `node_modules/rxjs/*`,
+    'angular2/*': `node_modules/angular2/*`,
+    'firebase': 'node_modules/firebase/lib/firebase-web.js',
+    'angularfire2': `node_modules/angularfire2/angularfire2.js`,
+  }
+};
+```
+
 4. Use angularfire2!
 
 ```ts
