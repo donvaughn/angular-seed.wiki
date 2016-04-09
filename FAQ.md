@@ -26,3 +26,7 @@ In `project.config.ts` set your `SYSTEM_CONFIG` to:
 *How to get colored output from the gulp tasks in IntelliJ Idea?*
 
 Use the `--color` flag. Here's a [sample integration](https://github.com/mgechev/angular2-seed/pull/690).
+
+*How to use constant passed as command-line argument/defined within `tools/config` inside of my application?*
+
+You can take a look at [this issue](https://github.com/mgechev/angular2-seed/issues/743).
