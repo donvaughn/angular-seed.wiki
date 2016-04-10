@@ -87,6 +87,8 @@ function mapPath(dep: any) {
 
  ```js
 ...
+import {APP_SRC, BROWSER_LIST, ENV, DEPENDENCIES} from '../../config';
+...
 // basically you can replace everything from lintComponentCss with this code
 function lintComponentScss() {
   return gulp.src([
