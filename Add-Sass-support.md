@@ -63,7 +63,7 @@ export = () => merge(processComponentScss(), prepareTemplates(), processExternal
 
  ```js
 ...
-import {APP_SRC, APP_DEST, APP_BASE, DEV_DEPENDENCIES, CSS_DEST, ASSETS_SRC} from '../../config';
+import {APP_SRC, APP_DEST, APP_BASE, DEPENDENCIES, CSS_DEST, ASSETS_SRC} from '../../config';
 ...
 function mapPath(dep: any) {
   let envPath = dep.src;
