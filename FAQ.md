@@ -30,3 +30,21 @@ Use the `--color` flag. Here's a [sample integration](https://github.com/mgechev
 *How to use constant passed as command-line argument/defined within `tools/config` inside of my application?*
 
 You can take a look at [this issue](https://github.com/mgechev/angular2-seed/issues/743).
+
+*How to define environment specific application configuration?*
+
+Create the file `src/client/app/config/config.ts`:
+
+```ts
+const BASE_CONFIG = {
+  // ...
+};
+const ENV_CONFIG['prod'] = {
+  // ...
+};
+const ENV_CONFIG['dev'] = {
+  // ...
+};
+export const CONFIG = Object.assign(BASE_CONFIG, ENV_CONFIG['<%= ENV %>']);
+
+Later you can configure a provider on `bootstrap` or top-level component level which uses the exported `CONFIG` object.
