@@ -46,5 +46,5 @@ const ENV_CONFIG['dev'] = {
   // ...
 };
 export const CONFIG = Object.assign(BASE_CONFIG, ENV_CONFIG['<%= ENV %>']);
-
+```
 Later you can configure a provider on `bootstrap` or top-level component level which uses the exported `CONFIG` object.
