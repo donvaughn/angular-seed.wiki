@@ -1,3 +1,14 @@
+*How to configure the seed to resolve all the typings when behind a proxy?*
+
+*Unable to resolve dependencies "typings install && gulp check.versions && npm prune" Proxy Issue*
+
+To fix issue create ".typingsrc" file in angular2-seed project root and set the contents to this;
+
+proxy=YOUR_PROXY
+rejectUnauthorized=false
+
+---
+
 *How to integrate with `@ngrx`?*
 
 In `project.config.ts` set your `SYSTEM_CONFIG` to:
@@ -23,13 +34,19 @@ In `project.config.ts` set your `SYSTEM_CONFIG` to:
   };
 ```
 
+---
+
 *How to get colored output from the gulp tasks in IntelliJ Idea?*
 
 Use the `--color` flag. Here's a [sample integration](https://github.com/mgechev/angular2-seed/pull/690).
 
+---
+
 *How to use constant passed as command-line argument/defined within `tools/config` inside of my application?*
 
 You can take a look at [this issue](https://github.com/mgechev/angular2-seed/issues/743).
+
+---
 
 *How to define environment specific application configuration?*
 
