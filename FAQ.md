@@ -4,8 +4,10 @@
 
 To fix issue create ".typingsrc" file in angular2-seed project root and set the contents to this;
 
+```
 proxy=YOUR_PROXY
 rejectUnauthorized=false
+```
 
 ---
 
