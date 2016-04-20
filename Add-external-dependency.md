@@ -15,7 +15,7 @@ Quick example: in this example we'll show how you can add `angular2-jwt` to the 
   // ...
   console.log(jwt.AuthConfig);
   ```
-3. _Potentially restart the server `cmd+c` `npm start` as hot module reloading may fail._
+3. _Potentially restart the server: `cmd+c` > `npm start`, as hot module reloading may fail._
 
 ```
 Could not find input file /Users/mharwood/projects/labs/angular-seed/angular2-seed/src/client/src/client/hot_loader_main.ts. This is probably an issue of gulp-typescript.
