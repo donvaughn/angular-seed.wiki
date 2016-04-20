@@ -58,17 +58,18 @@ In order to speedup the build you can just comment the `tslint` and `css-lint` t
 
 This means that files which haven't changed will not be processed, i.e. will not be stored onto the disk. The build has a clean task, which on each change of a file will remove `dist/dev` or `dist/prod`. This happens because we don't want to have files which have already been removed from your `src` directory existing in `dist/ENV`, since this can lead to unpredictable bugs.
 
-In order to take advantage of `gulp-cached` you can disable the `clean.ENV` task and include `gulp-cached`:
+In order to take advantage of `gulp-cached` you **must** disable the relevant `clean.{ENV}` task in `gulpfile.ts` (e.g. inside `build.dev`). Otherwise, only the changed (uncached) build output files will remain (since everything else is removed during clean). Finally, in your JS build task, separate your source files from your typings and then pipe your source files through `gulp-cached`:
 
 ```ts
 // Inside tools/tasks/project/build.js.dev.ts
-
+import * as merge from 'merge-stream';
 //...
 
 let typings = gulp.src([
         'typings/browser.d.ts',
         join(config.TOOLS_DIR + '/manual_typings/**/*.d.ts')]);
-let projectFiles = gulp.src(src).pipe(plugins.cached());
+let projectFiles = gulp.src(src)
+        .pipe(plugins.cached());
 let result = merge(typings,projectFiles)
         .pipe(plugins.debug())
         .pipe(plugins.plumber())
