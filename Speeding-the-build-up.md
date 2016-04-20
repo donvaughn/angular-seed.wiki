@@ -1,0 +1,46 @@
+TypeScript performs compile-time type checking over all your files. The build invokes the tasks which cleans the `dist` directory and performs transpilation of the TypeScript files on each change. Obviously, there are places for improvements.
+
+## `isolatedModules`
+
+Using `isolatedModules` will lead to:
+
+> Compiles files seperately and doesn't check types, which causes a big speed increase. You have to use gulp-plumber and TypeScript 1.5+.
+
+However, this way you're giving up the main feature of TypeScript - type checking. It is not recommended to enable this option for your production build, however, for development it could be a good strategy for increasing your build's speed. Most IDEs and text editors invoke the TypeScript compiler behind the scene and point out the type errors we did in our source files. In such case in order to speedup the build you can disable type checking in the build and let your text editor handles the rest.
+
+## Disable linting tasks
+
+Most text editors and IDEs run tslint behind the scene. This way, during development, we run linting (at least) twice:
+
+- Inside of the text editor/IDE
+- By the gulp task `build.dev`
+
+In order to speedup the build you can just comment the `tslint` and `css-lint` tasks and let your text editor/IDE takes care of pointing out the errors you did.
+
+## Use gulp-cached
+
+> This keeps an in-memory cache of files (and their contents) that have passed through it. If a file has already passed through on the last run it will not be passed downstream. This means you only process what you need and save time + resources.
+
+This means that files which haven't changed will not be processed, i.e. will not be stored onto the disk. The build has a clean task, which on each change of a file will remove `dist/dev` or `dist/prod`. This happens because we don't want to have files which have already been removed from your `src` directory existing in `dist/ENV`, since this can lead to unpredictable bugs.
+
+In order to take advantage of `gulp-cached` you can disable the `clean.ENV` task and include `gulp-cached`:
+
+```ts
+// Inside tools/tasks/project/build.js.dev.ts
+
+//...
+
+let typings = gulp.src([
+        'typings/browser.d.ts',
+        join(config.TOOLS_DIR + '/manual_typings/**/*.d.ts')]);
+let projectFiles = gulp.src(src).pipe(plugins.cached());
+let result = merge(typings,projectFiles)
+        .pipe(plugins.debug())
+        .pipe(plugins.plumber())
+        .pipe(plugins.sourcemaps.init())
+        .pipe(plugins.typescript(tsProject));
+```
+
+## Further discussions
+
+For further discussions on tuning the performance, take a look at [this issue](https://github.com/mgechev/angular2-seed/issues/645).
