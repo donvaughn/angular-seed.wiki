@@ -28,7 +28,7 @@ The typical steps are (using `angular2-jwt` as a sample):
 npm install --save angular2-jwt
 ```
 
-(2) in `project.config.ts`, add to the end of the constructor code:
+(2) in `tools/utils/project.config.ts`, add to the end of the constructor code:
 
 ```typescript
 (<any>this.SYSTEM_CONFIG_DEV.paths)['angular2-jwt'] =
