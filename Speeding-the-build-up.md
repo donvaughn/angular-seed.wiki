@@ -8,6 +8,41 @@ Using `isolatedModules` will lead to:
 
 However, this way you're giving up the main feature of TypeScript - type checking. It is not recommended to enable this option for your production build, however, for development it could be a good strategy for increasing your build's speed. Most IDEs and text editors invoke the TypeScript compiler behind the scene and point out the type errors we did in our source files. In such case in order to speedup the build you can disable type checking in the build and let your text editor handles the rest.
 
+In order to enable the `isolatedModules` config for your dev build override your `build.js.dev` tasks with the following:
+
+```ts
+// tools/tasks/project/build.js.dev.ts
+
+import * as gulp from 'gulp';
+import * as gulpLoadPlugins from 'gulp-load-plugins';
+import {join} from 'path';
+import {APP_SRC, APP_DEST, TOOLS_DIR} from '../../config';
+import {templateLocals, makeTsProject} from '../../utils';
+const plugins = <any>gulpLoadPlugins();
+
+export = () => {
+  let tsProject = makeTsProject({
+    isolatedModules: true
+  });
+  let src = [
+    'typings/browser.d.ts',
+    TOOLS_DIR + '/manual_typings/**/*.d.ts',
+    join(APP_SRC, '**/*.ts'),
+    '!' + join(APP_SRC, '**/*.spec.ts'),
+    '!' + join(APP_SRC, '**/*.e2e.ts')
+  ];
+  let result = gulp.src(src)
+    .pipe(plugins.plumber())
+    .pipe(plugins.sourcemaps.init())
+    .pipe(plugins.typescript(tsProject));
+
+  return result.js
+    .pipe(plugins.sourcemaps.write())
+    .pipe(plugins.template(templateLocals()))
+    .pipe(gulp.dest(APP_DEST));
+};
+```
+
 ## Disable linting tasks
 
 Most text editors and IDEs run tslint behind the scene. This way, during development, we run linting (at least) twice:
