@@ -8,7 +8,7 @@ Quick example: in this example we'll show how you can add `angular2-jwt` to the 
 
 2. Reference the dependency inside of any TypeScript file part of the project.
 
-  Inside `src/about/components/about.component.ts` use:
+  Inside `src/client/app/+about/components/about.component.ts` use:
 
   ```ts
   import * as jwt from 'angular2-jwt/angular2-jwt';
