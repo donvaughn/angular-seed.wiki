@@ -15,6 +15,12 @@ Quick example: in this example we'll show how you can add `angular2-jwt` to the 
   // ...
   console.log(jwt.AuthConfig);
   ```
+3. _Potentially restart the server `cmd+c` `npm start` as hot module reloading may fail._
+
+```
+Could not find input file /Users/mharwood/projects/labs/angular-seed/angular2-seed/src/client/src/client/hot_loader_main.ts. This is probably an issue of gulp-typescript.
+Please report it at https://github.com/ivogabe/gulp-typescript/issues
+```
 
 For such library you don't need `NPM_DEPENDENCIES`, since in `dev` it is loaded with SystemJS, and in production _browserify_ will bundle it based in the reference in `about.component.ts`.
 
