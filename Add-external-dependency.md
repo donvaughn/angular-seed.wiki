@@ -74,9 +74,13 @@ import {AuthHttp} from 'angular2-jwt/angular2-jwt';
 ```
 
 For example:
-1) Go to the `/about/` route in browser.
-2) Open `src/client/app/+about/components/about.component.ts`
-3) Add this to your replace about.component.ts with:
+
+1. Go to the `/about/` route in browser.
+
+2. Open `src/client/app/+about/components/about.component.ts`
+
+3. Add this to your replace about.component.ts with:
+
 ```typescript
 import {Component} from 'angular2/core';
 import {AuthHttp} from 'angular2-jwt/angular2-jwt';
