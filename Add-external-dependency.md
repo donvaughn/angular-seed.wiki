@@ -1,12 +1,14 @@
-Quick example: in this example we'll show how you can add `angular2-jwt` to the `angular2-seed`.
+## **Quick example:**
+ 
+In this example we'll show how you can add `angular2-jwt` to the `angular2-seed`.
 
-1. Install the npm dependency.
+1) Install the npm dependency.
 
   ```bash
   npm install angular2-jwt --save
   ```
 
-2. Reference the dependency inside of any TypeScript file part of the project.
+2) Reference the dependency inside of any TypeScript file part of the project.
 
   Inside `src/client/app/+about/components/about.component.ts` use:
 
@@ -15,26 +17,45 @@ Quick example: in this example we'll show how you can add `angular2-jwt` to the 
   // ...
   console.log(jwt.AuthConfig);
   ```
-3. _Potentially restart the server: `control+c` > `npm start`, as hot module reloading may fail._
+3) _Potentially restart the server: `control+c` > `npm start`, as hot module reloading may fail._
 
 ```
 Could not find input file /Users/mharwood/projects/labs/angular-seed/angular2-seed/src/client/src/client/hot_loader_main.ts. This is probably an issue of gulp-typescript.
 Please report it at https://github.com/ivogabe/gulp-typescript/issues
 ```
 
+
+
+***
+
+## **Full Example:**
+
+
 For such library you don't need `NPM_DEPENDENCIES`, since in `dev` it is loaded with SystemJS, and in production _browserify_ will bundle it based in the reference in `about.component.ts`.
 
 If you are going to import modules via SystemJS, which is typically the case, you must edit its configuration for the desired module and eventually all its dependencies.
 
+The sample of this SystemJS import is located in `src/client/index.html`
+```
+  <% if (ENV === 'dev') { %>
+  <script>
+    System.config(<%=
+      JSON.stringify(SYSTEM_CONFIG, null, 2)
+    %>)
+  </script>
+  <% } %>
+```
+
+### Installation:
 The typical steps are (using `angular2-jwt` as a sample):
 
-(1) install the package via NPM: 
+1) Install the package via NPM: 
 
 ```bash
 npm install --save angular2-jwt
 ```
 
-(2) in `tools/utils/project/sample_util.ts`, inside the myUtil() function:
+2) In `tools/utils/project/sample_util.ts`, inside the myUtil() function:
 
 ```typescript
 export function myUtil() {
@@ -47,7 +68,7 @@ _Please notice:_ The cast to `any` to avoid TS compile errors. This effectively 
 
 _Please notice:_ that the `APP_BASE` variable can be used to represent the base path of the seed (the one immediately above `node_modules`).
 
-(3) In `main.ts`, add the required dependency injection support. For `angular2-jwt` we typically need to inject `AuthHttp` (remember to import HTTP_PROVIDERS too!):
+3) In `main.ts`, add the required dependency injection support. For `angular2-jwt` we typically need to inject `AuthHttp` (remember to import HTTP_PROVIDERS too!):
 
 ```typescript
     import {Http, HTTP_PROVIDERS} from 'angular2/http';
@@ -66,20 +87,13 @@ _Please notice:_ that the `APP_BASE` variable can be used to represent the base 
     ]);
 ```
 
-(4) usage example:
+4) Usage example:
 
-```typescript
-import {AuthHttp} from 'angular2-jwt/angular2-jwt';
-//... use in your code ...
-```
+*  Go to the `/about/` route in browser.
 
-For example:
+* Open `src/client/app/+about/components/about.component.ts`
 
-1. Go to the `/about/` route in browser.
-
-2. Open `src/client/app/+about/components/about.component.ts`
-
-3. Add this to your replace about.component.ts with:
+* Add this to your replace about.component.ts with:
 
 ```typescript
 import {Component} from 'angular2/core';
@@ -100,4 +114,7 @@ export class AboutComponent {
   }
 }
 ```
+
+## Expect Console Output:
+
 ![Console output results](http://i.imgur.com/jLjvrvm.png)
