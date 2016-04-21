@@ -34,16 +34,20 @@ The typical steps are (using `angular2-jwt` as a sample):
 npm install --save angular2-jwt
 ```
 
-(2) in `tools/utils/project.config.ts`, add to the end of the constructor code:
+(2) in `tools/utils/project/sample_util.ts`, inside the myUtil() function:
 
 ```typescript
-(<any>this.SYSTEM_CONFIG_DEV.paths)['angular2-jwt'] =
-        `${this.APP_BASE}node_modules/angular2-jwt/angular2-jwt`;
+export function myUtil() {
+  (<any>this.SYSTEM_CONFIG_DEV.paths)['angular2-jwt'] =
+    `${this.APP_BASE}node_modules/angular2-jwt/angular2-jwt`;
+}
 ```
 
-(please notice the cast to `any` to avoid TS compile errors). This effectively adds a property named `angular2-jwt` to the options object used to configure SystemJS, whose value is a path to the target module. Note that the `APP_BASE` variable can be used to represent the base path of the seed (the one immediately above `node_modules`).
+_Please notice:_ The cast to `any` to avoid TS compile errors. This effectively adds a property named `angular2-jwt` to the options object used to configure SystemJS, whose value is a path to the target module. 
 
-(3) in `main.ts`, add the required dependency injection support. For `angular2-jwt` we typically need to inject `AuthHttp` (remember to import HTTP_PROVIDERS too!):
+_Please notice:_ that the `APP_BASE` variable can be used to represent the base path of the seed (the one immediately above `node_modules`).
+
+(3) In `main.ts`, add the required dependency injection support. For `angular2-jwt` we typically need to inject `AuthHttp` (remember to import HTTP_PROVIDERS too!):
 
 ```typescript
     import {Http, HTTP_PROVIDERS} from 'angular2/http';
@@ -68,3 +72,28 @@ npm install --save angular2-jwt
 import {AuthHttp} from 'angular2-jwt/angular2-jwt';
 //... use in your code ...
 ```
+
+For example:
+1) Go to the `/about/` route in browser.
+2) Open `src/client/app/+about/components/about.component.ts`
+3) Add this to your replace about.component.ts with:
+```typescript
+import {Component} from 'angular2/core';
+import {AuthHttp} from 'angular2-jwt/angular2-jwt';
+
+@Component({
+  selector: 'sd-about',
+  templateUrl: 'app/+about/components/about.component.html',
+  styleUrls: ['app/+about/components/about.component.css']
+})
+export class AboutComponent {
+  auth: any;
+
+  constructor(public auth:AuthHttp) {}
+
+  ngOnInit() {
+    console.log(this.auth);
+  }
+}
+```
+![Console output results](http://i.imgur.com/jLjvrvm.png)
