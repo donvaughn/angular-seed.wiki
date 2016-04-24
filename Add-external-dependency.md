@@ -115,6 +115,31 @@ export class AboutComponent {
 }
 ```
 
-## Expect Console Output:
+### Expect Console Output:
 
 ![Console output results](http://i.imgur.com/jLjvrvm.png)
+
+### Testing:
+To support the new library for testing the Karma dependencies will need to be updated in karma.conf.js:
+```javascript
+// list of files / patterns to load in the browser
+    files: [
+      'node_modules/zone.js/dist/zone.js',
+      'node_modules/zone.js/dist/long-stack-trace-zone.js',
+      //...
+
+      { pattern: 'node_modules/systemjs/dist/system-polyfills.js', included: false, watched: false }, // PhantomJS2 (and possibly others) might require it
+      { pattern: 'node_modules/angular2-jwt/**/*.js', included: false, watched: false },
+```
+In addition, an alias for the import path must be set in test-main.js:
+```javascript
+System.config({
+  baseURL: '/base/',
+  defaultJSExtensions: true,
+  paths: {
+    'angular2/*': 'node_modules/angular2/*.js',
+    'rxjs/*': 'node_modules/rxjs/*.js',
+    'angular2-jwt/*': 'node_modules/angular2-jwt/*.js'
+  }
+});
+```
