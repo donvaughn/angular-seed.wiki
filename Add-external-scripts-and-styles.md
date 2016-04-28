@@ -1,4 +1,4 @@
-In this page we'll show you how you can include the styles from Bootstrap to your project.
+In this page we'll show you how you can include the scripts and styles from Bootstrap to your seed project.
 
 1. Install bootstrap.
 
