@@ -13,6 +13,6 @@ Howdy! Welcome to the angular2-seed project! You can enjoy its features:
 If you want to know how to customize it further, take a look at the following wiki articles:
 
 - [Add external dependency](https://github.com/mgechev/angular2-seed/wiki/Add-external-dependency)
-- [Add an external styles](https://github.com/mgechev/angular2-seed/wiki/Add-an-external-styles)
+- [Add external scripts and styles](https://github.com/mgechev/angular2-seed/wiki/Add-an-external-styles)
 - [Add external fonts](https://github.com/mgechev/angular2-seed/wiki/Add-external-fonts)
 - [Add a Proxy to browsersync](https://github.com/mgechev/angular2-seed/wiki/Add-a-Proxy-to-browsersync)
