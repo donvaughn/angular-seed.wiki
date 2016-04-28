@@ -67,3 +67,14 @@ const ENV_CONFIG['dev'] = {
 export const CONFIG = Object.assign(BASE_CONFIG, ENV_CONFIG['<%= ENV %>']);
 ```
 Later you can configure a provider on `bootstrap` or top-level component level which uses the exported `CONFIG` object.
+***
+*How to update the seed files*
+
+```
+git remote add upstream https://github.com/mgechev/angular2-seed`
+git pull upstream master
+```
+
+After that you need to resolve the merge conflicts (if any) and you're ready to go!
+
+***
