@@ -1,7 +1,7 @@
 use the following git commands to update the seed files
 
-```
-git remote add upstream https://github.com/mgechev/angular2-seed`
+```bash
+git remote add upstream https://github.com/mgechev/angular2-seed
 git pull upstream master
 ```
 
