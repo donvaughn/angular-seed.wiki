@@ -75,4 +75,4 @@ This is the shortcut version to add a proxy to localhost:8080 for any requests o
 npm install proxy-middleware --save-dev
 ```
 
-replace tools/utils/seed/code_change_tools.ts with the gist [here](https://gist.github.com/menostos/4e71a77c887e5a8e1a07)
+replace tools/config/project.config.ts with the gist [here](https://gist.github.com/silentHoo/37c14608a41a430b7fe13cfacd3e8f6c)
