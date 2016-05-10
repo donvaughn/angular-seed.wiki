@@ -3,13 +3,13 @@ This page shows how to integrate angularfire2 into the seed.
 1. Install angularfire2 and firebase:
 
 ```bash
-npm i angularfire2 firebase
+npm i angularfire2 firebase -S
 ```
 
 2. Install typings for firebase:
 
 ```bash
-typings install firebase --save --ambient
+typings install firebase -A -S
 ```
 
 3. Inside `toos/config/project.config.ts` set the following configuration:
