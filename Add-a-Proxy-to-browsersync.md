@@ -8,7 +8,7 @@ One way to do this is by installing the _proxy-middleware_.
 npm install proxy-middleware --save-dev
 ```
 
-Then open the file tools/utils/seed/code_change_tools.ts.
+Then open the file _tools/config/project.config.ts_.
 
 At the top of the file you include the proxy-middleware by
 
@@ -16,21 +16,26 @@ At the top of the file you include the proxy-middleware by
 const proxy = require('proxy-middleware');
 ```
 
-There is currently a block that looks like this:
+As the default browsersync config is defined in _tools/config/seed.config.ts_ we would overwrite it in our project specific settings (_tools/config/project.config.ts_):
+
+So, you could simply copy the default config:
 
 ```javascript
-browserSync({
-  middleware: [require('connect-history-api-fallback')({index: `${APP_BASE}index.html`})],
-  port: PORT,
-  startPath: APP_BASE,
+this.BROWSER_SYNC_CONFIG = {
+  middleware: [require('connect-history-api-fallback')({index: `${this.APP_BASE}index.html`})],
+  port: this.PORT,
+  startPath: this.APP_BASE,
   server: {
-    baseDir: baseDir,
-    routes: routes
+    baseDir: `${this.DIST_DIR}/empty/`,
+    routes: {
+     [`${this.APP_BASE}${this.APP_DEST}`]: this.APP_DEST,
+     [`${this.APP_BASE}node_modules`]: 'node_modules',
+     [`${this.APP_BASE.replace(/\/$/,'')}`]: this.APP_DEST
+   }
   }
-});
-```
+};```
 
-We need to change a few things here:
+and place it in the project config. But first, we need to change a few things here:
 
 1. Move the top-level middleware property inside the server property.
 2. Then, add the proxy as first middleware before the _connect-history-api-fallback_.
