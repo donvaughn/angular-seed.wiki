@@ -33,15 +33,18 @@ this.BROWSER_SYNC_CONFIG = {
      [`${this.APP_BASE.replace(/\/$/,'')}`]: this.APP_DEST
    }
   }
-};```
+};
+```
 
 and place it in the project config. But first, we need to change a few things here:
 
 1. Move the top-level middleware property inside the server property.
 2. Then, add the proxy as first middleware before the _connect-history-api-fallback_.
 
+Place the following snippet right after the `super()` call in the `constructor()`:
+
 ```javascript
-browserSync({
+this.BROWSER_SYNC_CONFIG = {
   port: PORT,
   startPath: APP_BASE,
   server: {
