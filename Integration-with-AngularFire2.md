@@ -12,7 +12,7 @@ npm i angularfire2 firebase -S
 typings install firebase -A -S
 ```
 
-3. Inside `toos/config/project.config.ts` set the following configuration:
+3. Inside `tools/config/project.config.ts` set the following configuration:
 
 ```ts
 SYSTEM_CONFIG_DEV = {
