@@ -21,17 +21,17 @@ As the default browsersync config is defined in _tools/config/seed.config.ts_ we
 So, you could simply copy the default config:
 
 ```javascript
-this.BROWSER_SYNC_CONFIG = {
+this.BROWSER_SYNC_CONFIG: any = {
   middleware: [require('connect-history-api-fallback')({index: `${this.APP_BASE}index.html`})],
   port: this.PORT,
   startPath: this.APP_BASE,
   server: {
     baseDir: `${this.DIST_DIR}/empty/`,
     routes: {
-     [`${this.APP_BASE}${this.APP_DEST}`]: this.APP_DEST,
-     [`${this.APP_BASE}node_modules`]: 'node_modules',
-     [`${this.APP_BASE.replace(/\/$/,'')}`]: this.APP_DEST
-   }
+      [`${this.APP_BASE}${this.APP_DEST}`]: this.APP_DEST,
+      [`${this.APP_BASE}node_modules`]: 'node_modules',
+      [`${this.APP_BASE.replace(/\/$/,'')}`]: this.APP_DEST
+    }
   }
 };
 ```
@@ -44,11 +44,11 @@ and place it in the project config. But first, we need to change a few things he
 Place the following snippet right after the `super()` call in the `constructor()`:
 
 ```javascript
-this.BROWSER_SYNC_CONFIG = {
-  port: PORT,
-  startPath: APP_BASE,
+this.BROWSER_SYNC_CONFIG: any = {
+  port: this.PORT,
+  startPath: this.APP_BASE,
   server: {
-    baseDir: baseDir,
+    baseDir: `${this.DIST_DIR}/empty/`,
     middleware: [
       proxy({
         protocol: 'http:',
@@ -57,11 +57,15 @@ this.BROWSER_SYNC_CONFIG = {
         pathname: '/api',
         route: '/api'
       }),
-      require('connect-history-api-fallback')({index: `${APP_BASE}index.html`})
+      require('connect-history-api-fallback')({index: `${this.APP_BASE}index.html`})
     ],
-    routes: routes
+    routes: {
+      [`${this.APP_BASE}${this.APP_DEST}`]: this.APP_DEST,
+      [`${this.APP_BASE}node_modules`]: 'node_modules',
+      [`${this.APP_BASE.replace(/\/$/,'')}`]: this.APP_DEST
+    }
   }
-});
+};
 ```
 
 This configuration will proxy all requests starting with /api (route-property) to another server on localhost:8080/api.
