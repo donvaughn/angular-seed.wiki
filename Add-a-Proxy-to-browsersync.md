@@ -21,7 +21,7 @@ As the default browsersync config is defined in _tools/config/seed.config.ts_ we
 So, you could simply copy the default config:
 
 ```javascript
-this.BROWSER_SYNC_CONFIG: any = {
+this.BROWSER_SYNC_CONFIG = {
   middleware: [require('connect-history-api-fallback')({index: `${this.APP_BASE}index.html`})],
   port: this.PORT,
   startPath: this.APP_BASE,
@@ -44,7 +44,7 @@ and place it in the project config. But first, we need to change a few things he
 Place the following snippet right after the `super()` call in the `constructor()`:
 
 ```javascript
-this.BROWSER_SYNC_CONFIG: any = {
+this.BROWSER_SYNC_CONFIG = {
   port: this.PORT,
   startPath: this.APP_BASE,
   server: {
