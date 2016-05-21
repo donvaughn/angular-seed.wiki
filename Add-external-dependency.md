@@ -36,7 +36,7 @@ For such library you don't need `NPM_DEPENDENCIES`, since in `dev` it is loaded 
 If you are going to import modules via SystemJS, which is typically the case, you must edit its configuration for the desired module and eventually all its dependencies.
 
 The sample of this SystemJS import is located in `src/client/index.html`
-```
+```html
   <% if (ENV === 'dev') { %>
   <script>
     System.config(<%=
@@ -57,7 +57,7 @@ npm install --save angular2-jwt
 
 2) In `tools/utils/project/sample_util.ts`, inside the myUtil() function:
 
-```typescript
+```ts
 export function myUtil() {
   (<any>this.SYSTEM_CONFIG_DEV.paths)['angular2-jwt'] =
     `${this.APP_BASE}node_modules/angular2-jwt/angular2-jwt`;
@@ -70,7 +70,7 @@ _Please notice:_ that the `APP_BASE` variable can be used to represent the base 
 
 3) In `main.ts`, add the required dependency injection support. For `angular2-jwt` we typically need to inject `AuthHttp` (remember to import HTTP_PROVIDERS too!):
 
-```typescript
+```ts
     import {Http, HTTP_PROVIDERS} from 'angular2/http';
     import {AuthHttp, AuthConfig} from 'angular2-jwt';
     //...
