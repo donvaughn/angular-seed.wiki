@@ -9,7 +9,7 @@ npm i angularfire2 firebase -S
 2. Install typings for firebase:
 
 ```bash
-typings install firebase -A -S
+typings i firebase -G -S
 ```
 
 3. Inside `tools/config/project.config.ts` set the following configuration:
