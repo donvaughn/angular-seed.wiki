@@ -55,10 +55,10 @@ The typical steps are (using `angular2-jwt` as a sample):
 npm install --save angular2-jwt
 ```
 
-2) In `tools/utils/project/sample_util.ts`, inside the myUtil() function:
+2) In `tools/utils/config/project.config.ts`, inside the `ProjectConfig` class:
 
 ```ts
-export function myUtil() {
+constructor() {
   (<any>this.SYSTEM_CONFIG_DEV.paths)['angular2-jwt'] =
     `${this.APP_BASE}node_modules/angular2-jwt/angular2-jwt`;
 }
