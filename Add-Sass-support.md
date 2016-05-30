@@ -61,7 +61,7 @@ export = () => merge(processComponentScss(), prepareTemplates(), processExternal
 
 4. Copy `tools/tasks/seed/build.index.dev.ts` to `tools/tasks/project/build.index.dev.ts` and edit it like this:
 
-```js
+ ```js
 ...
 import {APP_SRC, APP_DEST, APP_BASE, DEPENDENCIES, CSS_DEST, ASSETS_SRC} from '../../config';
 ...
@@ -85,7 +85,7 @@ function mapPath(dep: any) {
 
 5. To make sure `scss` file aren't copied over into production. Copy `tools/tasks/seed/build.assets.prod.ts` to `tools/tasks/project/build.assets.prod.ts` and edit it like this:
 
-```js
+ ```js
 ...
 // Replace the export with the following code
 export = () => {
@@ -101,6 +101,7 @@ export = () => {
     .pipe(gulp.dest(APP_DEST));
 };
 ...
+```
 
 6. Copy `tools/tasks/seed/css-lint.ts` to `tools/tasks/project/scss-lint.ts` and edit it like this:
 
