@@ -48,8 +48,8 @@ export = () => merge(processComponentScss(), prepareTemplates(), processExternal
 
 3. In `tools/config/project.config.ts` 
 
-- add: `this.CSS_PROD_BUNDLE = 'main.css';` anywhere; and
-- in the constructor, edit it like this:
+  - add: `this.CSS_PROD_BUNDLE = 'main.css';` anywhere; and
+  - in the constructor, edit it like this:
 
   ```js
   this.APP_ASSETS = [
