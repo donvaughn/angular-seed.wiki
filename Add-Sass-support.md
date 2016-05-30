@@ -83,7 +83,25 @@ function mapPath(dep: any) {
 ...
 ```
 
-5. Copy `tools/tasks/seed/css-lint.ts` to `tools/tasks/project/scss-lint.ts` and edit it like this:
+5. To make sure `scss` file aren't copied over into production. Copy `tools/tasks/seed/build.assets.prod.ts` to `tools/tasks/project/build.assets.prod.ts` and edit it like this:
+```js
+...
+// Replace the export with the following code
+export = () => {
+  return gulp.src([
+    join(APP_SRC, '**'),
+    '!' + join(APP_SRC, '**', '*.ts'),
+    '!' + join(APP_SRC, '**', '*.css'),
+    '!' + join(APP_SRC, '**', '*.scss'),
+    '!' + join(APP_SRC, '**', '*.html'),
+    '!' + join(ASSETS_SRC, '**', '*.js')
+  ].concat(TEMP_FILES.map((p) => { return '!' + p; })))
+    .pipe(onlyDirs(es))
+    .pipe(gulp.dest(APP_DEST));
+};
+...
+
+6. Copy `tools/tasks/seed/css-lint.ts` to `tools/tasks/project/scss-lint.ts` and edit it like this:
 
  ```js
 ...
@@ -113,7 +131,7 @@ function getExternalScss() {
 export = () => merge(lintComponentScss(), lintExternalScss());
 ```
 
-6. Open `gulpfile.ts` and edit it like this:
+7. Open `gulpfile.ts` and edit it like this:
 
  ```js
 ...
@@ -150,7 +168,7 @@ gulp.task('build.prod', (done: any) =>
 ...
 ```
 
-7. Rename all `.css` files to `.scss`. Keep in mind non component scoped scss files should be included in `src/assets/main.scss`
+8. Rename all `.css` files to `.scss`. Keep in mind non component scoped scss files should be included in `src/assets/main.scss`
 
 
 
