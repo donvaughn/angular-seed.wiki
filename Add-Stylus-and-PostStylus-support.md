@@ -1,6 +1,6 @@
 In this guide, we add Stylus and PostStylus support to the stack.
 
-1. Install the npm dependencies.
+1. Install dependencies.
 ```bash
 $ npm i gulp-stylus poststylus -D
 ```
