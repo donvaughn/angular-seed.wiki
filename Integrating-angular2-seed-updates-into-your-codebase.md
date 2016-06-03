@@ -1,4 +1,5 @@
 To integrate the latest updates from `angular2-seed` into your own codebase, use the following `git` commands:
+
 Warning: Your app in src\client will be overwritten. Make a copy to replace the overwritten files after the update.
 
 ```bash
