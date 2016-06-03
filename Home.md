@@ -1,39 +1,43 @@
 Howdy! Welcome to the angular2-seed project! You can enjoy its features:
 
-- Ready to go, statically typed build system using gulp for working with TypeScript.
-- Production and development builds.
-- Sample unit tests with Jasmine and Karma.
-- End-to-end tests with Protractor.
-- Development server with Livereload.
-- Experimental hot loading support.
-- Following the best practices for your application’s structure.
-- Manager of your type definitions using [typings](https://github.com/typings/typings).
-- Basic Service Worker, which implements "Cache then network strategy".
+- Ready to go, statically typed build system using gulp for working with TypeScript
+- Production and development builds
+- Sample unit tests with Jasmine and Karma
+- End-to-end tests with Protractor
+- Development server with Livereload
+- Experimental hot loading support
+- Following the best practices for your application’s structure
+- Manager of your type definitions using [typings](https://github.com/typings/typings)
+- Basic Service Worker, which implements "Cache then network strategy"
 
 ## Overview
 
-- The article [Architecture and usage of angular2-seed](https://github.com/mgechev/angular2-seed/wiki/Architecture-and-usage-of-angular2-seed) provides a general overview of the seeds modules. It also gives an introduction to how make use of it in your own projects.
-- The article [Integrating angular2 seed updates into your codebase](https://github.com/mgechev/angular2-seed/wiki/Integrating-angular2-seed-updates-into-your-codebase) provides help on how to integrate the latest seed changes into your own code.
+- The article [Architecture and usage of angular2-seed](https://github.com/mgechev/angular2-seed/wiki/Architecture-and-usage-of-angular2-seed) provides a general overview of the seeds modules. It also gives an introduction to how make use of it in your own projects
+- The article [Integrating angular2 seed updates into your codebase](https://github.com/mgechev/angular2-seed/wiki/Integrating-angular2-seed-updates-into-your-codebase) provides help on how to integrate the latest seed changes into your own code
+- The article [Continuous unit testing](https://github.com/mgechev/angular2-seed/wiki/Continuous-unit-testing) describes how to make use of continuous unit testing
 
 ## FAQ
 
 For frequently asked questions, have a look here: [FAQ](https://github.com/mgechev/angular2-seed/wiki/FAQ)
 
+## Known Issues
 
-If you want to know how to customize it further, take a look at the following wiki articles:
+Currently known issues are tracked in this article: [Known Issues](https://github.com/mgechev/angular2-seed/wiki/Known-Issues)
 
+## Customizing `angular2-seed` configuration
+
+- [Enabling SASS support](https://github.com/mgechev/angular2-seed/wiki/Enabling-SASS-support)
 - [Add a Proxy to browsersync](https://github.com/mgechev/angular2-seed/wiki/Add-a-Proxy-to-browsersync)
+- [Speed up the build on Windows](https://github.com/mgechev/angular2-seed/wiki/Speed-up-the-build-on-Windows)
+- [Speeding the build up](https://github.com/mgechev/angular2-seed/wiki/Speeding-the-build-up)
+
+## Managing dependencies
+
 - [Add external dependency](https://github.com/mgechev/angular2-seed/wiki/Add-external-dependency)
 - [Add external fonts](https://github.com/mgechev/angular2-seed/wiki/Add-external-fonts)
 - [Add external scripts and styles](https://github.com/mgechev/angular2-seed/wiki/Add-external-scripts-and-styles)
 - [Add PostCSS Assets to the CSS pre processing stack](https://github.com/mgechev/angular2-seed/wiki/Add-PostCSS-Assets-to-the-CSS-pre-processing-stack)
 - [Add Pug (Jade) support](https://github.com/mgechev/angular2-seed/wiki/Add-Pug-(Jade)-support)
 - [Add Stylus and PostStylus support](https://github.com/mgechev/angular2-seed/wiki/Add-Stylus-and-PostStylus-support)
-- [Continuous unit testing](https://github.com/mgechev/angular2-seed/wiki/Continuous-unit-testing)
-- [Enabling SASS support](https://github.com/mgechev/angular2-seed/wiki/Enabling-SASS-support)
-- [FAQ](https://github.com/mgechev/angular2-seed/wiki/FAQ)
 - [Integration with AngularFire2](https://github.com/mgechev/angular2-seed/wiki/Integration-with-AngularFire2)
 - [Integration with AngularMaterial2](https://github.com/mgechev/angular2-seed/wiki/Integration-with-AngularMaterial2)
-- [Known Issues](https://github.com/mgechev/angular2-seed/wiki/Known-Issues)
-- [Speed up the build on Windows](https://github.com/mgechev/angular2-seed/wiki/Speed-up-the-build-on-Windows)
-- [Speeding the build up](https://github.com/mgechev/angular2-seed/wiki/Speeding-the-build-up)
