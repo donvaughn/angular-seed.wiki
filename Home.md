@@ -10,6 +10,16 @@ Howdy! Welcome to the angular2-seed project! You can enjoy its features:
 - Manager of your type definitions using [typings](https://github.com/typings/typings).
 - Basic Service Worker, which implements "Cache then network strategy".
 
+## Overview
+
+- The article [Architecture and usage of angular2-seed](https://github.com/mgechev/angular2-seed/wiki/Architecture-and-usage-of-angular2-seed) provides a general overview of the seeds modules. It also gives an introduction to how make use of it in your own projects.
+- The article [Integrating angular2 seed updates into your codebase](https://github.com/mgechev/angular2-seed/wiki/Integrating-angular2-seed-updates-into-your-codebase) provides help on how to integrate the latest seed changes into your own code.
+
+## FAQ
+
+For frequently asked questions, have a look here: [FAQ](https://github.com/mgechev/angular2-seed/wiki/FAQ)
+
+
 If you want to know how to customize it further, take a look at the following wiki articles:
 
 - [Add a Proxy to browsersync](https://github.com/mgechev/angular2-seed/wiki/Add-a-Proxy-to-browsersync)
@@ -27,5 +37,3 @@ If you want to know how to customize it further, take a look at the following wi
 - [Known Issues](https://github.com/mgechev/angular2-seed/wiki/Known-Issues)
 - [Speed up the build on Windows](https://github.com/mgechev/angular2-seed/wiki/Speed-up-the-build-on-Windows)
 - [Speeding the build up](https://github.com/mgechev/angular2-seed/wiki/Speeding-the-build-up)
-- [Updating the seed files](https://github.com/mgechev/angular2-seed/wiki/Updating-the-seed-files)
-- [Using the seed](https://github.com/mgechev/angular2-seed/wiki/Using-the-seed)
