@@ -1,4 +1,4 @@
 1. 
- ```bash
+```bash
 $ npm i 
 ```
