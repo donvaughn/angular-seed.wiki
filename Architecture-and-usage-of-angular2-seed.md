@@ -1,4 +1,4 @@
-The Angular 2 Seed provides you the base for your applications. It deals with a lot of boilerplates such as, the repetitive across projects, configuration of your build process.
+The `angular2-seed` provides you the base for your applications. It deals with a lot of boilerplates such as, the repetitive across projects, configuration of your build process.
 
 ## Application logic
 
