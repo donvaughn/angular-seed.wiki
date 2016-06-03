@@ -12,7 +12,20 @@ Howdy! Welcome to the angular2-seed project! You can enjoy its features:
 
 If you want to know how to customize it further, take a look at the following wiki articles:
 
-- [Add external dependency](https://github.com/mgechev/angular2-seed/wiki/Add-external-dependency)
-- [Add external scripts and styles](https://github.com/mgechev/angular2-seed/wiki/Add-external-scripts-and-styles)
-- [Add external fonts](https://github.com/mgechev/angular2-seed/wiki/Add-external-fonts)
 - [Add a Proxy to browsersync](https://github.com/mgechev/angular2-seed/wiki/Add-a-Proxy-to-browsersync)
+- [Add external dependency](https://github.com/mgechev/angular2-seed/wiki/Add-external-dependency)
+- [Add external fonts](https://github.com/mgechev/angular2-seed/wiki/Add-external-fonts)
+- [Add external scripts and styles](https://github.com/mgechev/angular2-seed/wiki/Add-external-scripts-and-styles)
+- [Add PostCSS Assets to the CSS pre processing stack](https://github.com/mgechev/angular2-seed/wiki/Add-PostCSS-Assets-to-the-CSS-pre-processing-stack)
+- [Add Pug (Jade) support](https://github.com/mgechev/angular2-seed/wiki/Add-Pug-(Jade)-support)
+- [Add Stylus and PostStylus support](https://github.com/mgechev/angular2-seed/wiki/Add-Stylus-and-PostStylus-support)
+- [Continuous unit testing](https://github.com/mgechev/angular2-seed/wiki/Continuous-unit-testing)
+- [Enabling SASS support](https://github.com/mgechev/angular2-seed/wiki/Enabling-SASS-support)
+- [FAQ](https://github.com/mgechev/angular2-seed/wiki/FAQ)
+- [Integration with AngularFire2](https://github.com/mgechev/angular2-seed/wiki/Integration-with-AngularFire2)
+- [Integration with AngularMaterial2](https://github.com/mgechev/angular2-seed/wiki/Integration-with-AngularMaterial2)
+- [Known Issues](https://github.com/mgechev/angular2-seed/wiki/Known-Issues)
+- [Speed up the build on Windows](https://github.com/mgechev/angular2-seed/wiki/Speed-up-the-build-on-Windows)
+- [Speeding the build up](https://github.com/mgechev/angular2-seed/wiki/Speeding-the-build-up)
+- [Updating the seed files](https://github.com/mgechev/angular2-seed/wiki/Updating-the-seed-files)
+- [Using the seed](https://github.com/mgechev/angular2-seed/wiki/Using-the-seed)
