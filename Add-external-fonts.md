@@ -25,7 +25,7 @@ import {FONTS_SRC, FONTS_DEST} from '../../config';
 export = () => {
   return gulp.src(FONTS_SRC)
         .pipe(gulp.dest(FONTS_DEST));
-}
+};
   ```
 
 3. In `gulpfile.ts`
