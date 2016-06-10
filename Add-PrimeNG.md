@@ -20,4 +20,18 @@ npm install --save font-awesome
       {src: 'primeui/primeui-ng-all.min.js', inject: true}
 ...
   ```
-Do you need add font-awesome.min.css to
+Do you need add font-awesome.min.css to, you can modify seed.confi.ts or proceed like above
+  ```ts
+...
+
+  /**
+   * The list of local files to be injected in the `index.html`.
+   * @type {InjectableDependency[]}
+   */
+  APP_ASSETS: InjectableDependency[] = [
+    { src: `${this.CSS_SRC}/main.${ this.getInjectableStyleExtension() }`, inject: true, vendor: false },
+    { src: `${this.CSS_SRC}/font-awesome.min.css`, inject: true, vendor: true }
+  ];
+
+...
+  ```
