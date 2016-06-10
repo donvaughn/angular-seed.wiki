@@ -20,3 +20,4 @@ npm install --save font-awesome
       {src: 'primeui/primeui-ng-all.min.js', inject: true}
 ...
   ```
+Do you need add font-awesome.min.css to
