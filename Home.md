@@ -36,6 +36,7 @@ Currently known issues are tracked in this article: [Known Issues](https://githu
 - [Add external dependency](https://github.com/mgechev/angular2-seed/wiki/Add-external-dependency)
 - [Add external fonts](https://github.com/mgechev/angular2-seed/wiki/Add-external-fonts)
 - [Add external scripts and styles](https://github.com/mgechev/angular2-seed/wiki/Add-external-scripts-and-styles)
+- [Add PrimeNG] (https://github.com/mgechev/angular2-seed/wiki/Add-PrimeNG)
 - [Add PostCSS Assets to the CSS pre processing stack](https://github.com/mgechev/angular2-seed/wiki/Add-PostCSS-Assets-to-the-CSS-pre-processing-stack)
 - [Add Stylus and PostStylus support](https://github.com/mgechev/angular2-seed/wiki/Add-Stylus-and-PostStylus-support)
 - [Integration with AngularFire2](https://github.com/mgechev/angular2-seed/wiki/Integration-with-AngularFire2)
