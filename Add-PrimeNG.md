@@ -1,17 +1,19 @@
-### npm install
+1. npm install
 
 
-```bash
+  ```bash
+...
 npm install --save primeng
 npm install --save primeui
 npm install --save font-awesome
-```
+...
+  ```
 
 
-### [Add external font-awesome](https://github.com/mgechev/angular2-seed/wiki/Add-external-fonts)
+2. [Add external font-awesome](https://github.com/mgechev/angular2-seed/wiki/Add-external-fonts)
 
 
-### [Add external scripts and styles](https://github.com/mgechev/angular2-seed/wiki/Add-external-scripts-and-styles)
+3. [Add external scripts and styles](https://github.com/mgechev/angular2-seed/wiki/Add-external-scripts-and-styles)
   ```ts
 ...
       {src: 'primeui/primeui-ng-all.min.css', inject: true},
