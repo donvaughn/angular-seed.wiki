@@ -31,8 +31,13 @@ Do you need add font-awesome.min.css to, you can modify seed.confi.ts or proceed
   ```
 
 4. The configuration of SystemJS for the `dev` environment.
-Modify SYSTEM_CONFIG_DEV in seed.config.ts, like this: 
+Modify SYSTEM_CONFIG_DEV in seed.config.ts adding this:
+  ```ts
+'primeng': `${this.APP_BASE}node_modules/primeng`,
+  ```
+ 
 
+Example:
   ```ts
   /**
    * The configuration of SystemJS for the `dev` environment.
