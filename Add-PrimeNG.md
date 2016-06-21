@@ -9,6 +9,7 @@ npm install --save font-awesome
 
 
 2. [Add external font-awesome](https://github.com/mgechev/angular2-seed/wiki/Add-external-fonts)
+
 in tools\tasks\projects add file build.fonts.ts
 
 ````
