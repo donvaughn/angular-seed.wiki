@@ -59,12 +59,18 @@ npm install --save angular2-jwt
 
 ```ts
 constructor() {
+
   (<any>this.SYSTEM_CONFIG_DEV.paths)['angular2-jwt'] =
     `${this.APP_BASE}node_modules/angular2-jwt/angular2-jwt`;
+
+  (<any>this.SYSTEM_BUILDER_CONFIG.packages)['angular2-jwt'] = {
+      main: 'angular2-jwt.js',
+      defaultExtension : 'js'
+    };
 }
 ```
 
-_Please notice:_ The cast to `any` to avoid TS compile errors. This effectively adds a property named `angular2-jwt` to the options object used to configure SystemJS, whose value is a path to the target module. 
+_Please notice:_ The cast to `any` to avoid TS compile errors. This effectively adds a property named `angular2-jwt` to the options object used to configure SystemJS (development environment), whose value is a path to the target module. For the production environment we need to declare the main js file for the system builder as well.
 
 _Please notice:_ that the `APP_BASE` variable can be used to represent the base path of the seed (the one immediately above `node_modules`).
 
