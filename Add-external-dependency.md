@@ -77,7 +77,7 @@ _Please notice:_ that the `APP_BASE` variable can be used to represent the base 
 3) In `main.ts`, add the required dependency injection support. For `angular2-jwt` we typically need to inject `AuthHttp` (remember to import HTTP_PROVIDERS too!):
 
 ```ts
-    import {Http, HTTP_PROVIDERS} from 'angular2/http';
+    import {Http, HTTP_PROVIDERS} from '@angular/http';
     import {AuthHttp, AuthConfig} from 'angular2-jwt';
     //...
     bootstrap(AppComponent, [
