@@ -13,6 +13,7 @@ This guide describes how to enable the SASS suppport.
   * If you are using MacOS, install rename with [homebrew](http://brew.sh/) (`brew install rename`)
   * `cd src`
   * `find . -name "*.css" -exec rename 's/\.css$/.scss/' '{}' \;`. All *css* files in the current folder will be renamed to *scss* recursively
+  * `find . -name "*.css" -exec rm '{}' \;`. All .css files will be deleted
  
 2. Set the `ENABLE_SCSS` config value to `true` during a `build` or `serve` task:
   * `$ npm start -- --scss`
