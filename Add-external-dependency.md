@@ -69,9 +69,7 @@ constructor() {
     }
 ```
 
-The above lines add a property named `angular2-jwt` to the sets of properties in two CONFIG objects used by SystemJS (development environment). For the production environment we need to declare the main js file for the system builder as well.
-
-_Please notice:_ that the `APP_BASE` variable can be used to represent the base path of the seed (the one immediately above `node_modules`).
+The above lines add a property named `angular2-jwt` to the sets of properties in two CONFIG objects used by SystemJS (development environment).
 
 3) In `main.ts`, add the required dependency injection support. For `angular2-jwt` we typically need to inject `AuthHttp` (remember to import HTTP_PROVIDERS too!):
 
