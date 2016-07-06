@@ -96,21 +96,25 @@ The above lines add a property named `angular2-jwt` to the sets of properties in
 
 * Open `src/client/app/+about/components/about.component.ts`
 
-* Add this to your replace about.component.ts with:
+* Replace the seed's original about.component.ts with the following:
 
 ```typescript
-import {Component} from 'angular2/core';
+import { Component, OnInit } from '@angular/core';
 import {AuthHttp} from 'angular2-jwt/angular2-jwt';
 
+/**
+ * This class represents the lazy loaded AboutComponent.
+ */
 @Component({
+  moduleId: module.id,
   selector: 'sd-about',
-  templateUrl: 'app/+about/components/about.component.html',
-  styleUrls: ['app/+about/components/about.component.css']
+  templateUrl: 'about.component.html',
+  styleUrls: ['about.component.css']
 })
-export class AboutComponent {
-  auth: any;
 
-  constructor(public auth:AuthHttp) {}
+export class AboutComponent implements OnInit {
+
+  constructor(public auth: AuthHttp) {}
 
   ngOnInit() {
     console.log(this.auth);
