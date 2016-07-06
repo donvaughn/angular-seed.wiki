@@ -9,7 +9,11 @@ This guide describes how to enable the SASS suppport.
 
 ## How to enable SASS support
 
-1. Rename **all** of your `*.css` files to `*.scss`
+1. Rename **all** of your `*.css` files to `*.scss`. 
+  * If you are using MacOS, install rename with [homebrew](http://brew.sh/) (`brew install rename`)
+  * `cd src`
+  * `find . -name "*.css" -exec rename 's/\.css$/.scss/' '{}' \;`. All *css* files in the current folder will be renamed to *scss* recursively
+ 
 2. Set the `ENABLE_SCSS` config value to `true` during a `build` or `serve` task:
   * `$ npm start -- --scss`
   * `$ npm run build.[dev|e2e|prod|test] -- --scss`
