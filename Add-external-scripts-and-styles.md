@@ -11,7 +11,8 @@ In this page we'll show you how you can include the scripts and styles from Boot
   Inside `./tools/config/project.config.ts`, change `additional_deps` to add:
 
   ```ts
-    let additional_deps = [
+    this.NPM_DEPENDENCIES = [
+        ...this.NPM_DEPENDENCIES,
       // {src: 'jquery/dist/jquery.min.js', inject: 'libs'},
       // {src: 'lodash/lodash.min.js', inject: 'libs'},
       {src: 'bootstrap/dist/js/bootstrap.min.js', inject: 'libs'},
