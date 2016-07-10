@@ -1,78 +1,54 @@
-This page shows how to integrate angularfire2 into the seed.
+This page shows how to integrate angularfire2 (angularfire2@2.0.0-beta.2 & firebase@3.1.0) into the seed.
 
-1. Install angularfire2 and firebase:
-
-```bash
-npm i angularfire2 firebase -S
-```
-
-2. Install typings for firebase:
+1) Install angularfire2 and firebase:
 
 ```bash
-typings i firebase -G -S
+npm install --save angularfire2 firebase
 ```
 
-3. Inside `tools/config/project.config.ts` set the following configuration:
+2) Install typings for firebase (angular2fire currently relies on the firebase3.d.ts file for typings):
 
-```ts
-SYSTEM_CONFIG_DEV = {
-  defaultJSExtensions: true,
-  packageConfigPaths: [`${this.APP_BASE}node_modules/*/package.json`],
-  paths: {
-    [this.BOOTSTRAP_MODULE]: `${this.APP_BASE}${this.BOOTSTRAP_MODULE}`,
-    'angular2/*': `${this.APP_BASE}angular2/*`,
-    'rxjs/*': `${this.APP_BASE}rxjs/*`,
-
-     // The only change is here
-    'firebase': '/node_modules/firebase/lib/firebase-web',
-
-    '*': `${this.APP_BASE}node_modules/*`
-  },
-  packages: {
-    angular2: { defaultExtension: false },
-    rxjs: { defaultExtension: false }
-  }
-};
+```bash
+typings install file:node_modules/angularfire2/firebase3.d.ts --save --global
 ```
 
-and the systemjs builder config as follows:
+3) In `tools/config/project.config.ts`, inside the ProjectConfig constructor:
 
 ```ts
-SYSTEM_BUILDER_CONFIG = {
-  defaultJSExtensions: true,
-  paths: {
-    [`${this.TMP_DIR}/*`]: `${this.TMP_DIR}/*`,
-    'rxjs/*': `node_modules/rxjs/*`,
-    'angular2/*': `node_modules/angular2/*`,
-    'firebase': 'node_modules/firebase/lib/firebase-web.js',
-    'angularfire2': `node_modules/angularfire2/angularfire2.js`,
-  }
-};
+constructor() {
+
+    this.SYSTEM_CONFIG_DEV.paths['firebase'] =
+      `${this.APP_BASE}node_modules/firebase/firebase`;
+
+    this.SYSTEM_CONFIG_DEV.paths['angularfire2'] =
+      `${this.APP_BASE}node_modules/angularfire2/angularfire2`;
+
+    this.SYSTEM_BUILDER_CONFIG.packages['firebase'] = {
+        main: 'firebase.js',
+        defaultExtension : 'js'
+    };
+
+    this.SYSTEM_BUILDER_CONFIG.packages['angularfire2'] = {
+        main: 'angularfire2.js',
+        defaultExtension : 'js'
+    };
+
 ```
 
-4. Use angularfire2!
+4) Use angularfire2!
 
 ```ts
-import {Component} from 'angular2/core';
-import {ROUTER_DIRECTIVES, RouteConfig} from 'angular2/router';
-import {NavbarComponent} from './navbar.component';
-import {ToolbarComponent} from './toolbar.component';
-import {HomeComponent} from '../../home/components/home.component';
-import {AboutComponent} from '../../about/components/about.component';
-import {NameListService} from '../../shared/services/name-list.service';
+import { FIREBASE_PROVIDERS, defaultFirebase } from 'angularfire2';
 
-import * as AngularFire2 from 'angularfire2';
+/* other imports/code */
 
-@Component({
-  selector: 'sd-app',
-  viewProviders: [NameListService],
-  moduleId: module.id,
-  templateUrl: './app.component.html',
-  directives: [ROUTER_DIRECTIVES, NavbarComponent, ToolbarComponent]
-})
-@RouteConfig([
-  { path: '/',      name: 'Home',  component: HomeComponent  },
-  { path: '/about', name: 'About', component: AboutComponent }
-])
-export class AppComponent {}
+bootstrap(AppComponent, [
+  FIREBASE_PROVIDERS,
+  defaultFirebase({
+    apiKey: '<->',
+    authDomain: '<->',
+    databaseURL: '<->',
+    storageBucket: '<->',
+  })
+]);
 ```
