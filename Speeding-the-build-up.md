@@ -2,7 +2,7 @@ TypeScript performs compile-time type checking over all your files. The build in
 
 ## `TYPED_COMPILE_INTERVAL` config option
 
-The project configuration now exposes a field called `TYPED_COMPILE_INTERVAL`. By default, this is set to `0`, meaning a fully typed TypeScript compilation will be executed after each file change is saved. Changing this value in your `project.config.ts` can dramatically speed up the TypeScript compilation task.
+The project build configuration now exposes a field called `TYPED_COMPILE_INTERVAL`. By default, this is set to `0`, meaning a fully typed TypeScript compilation will be executed after each file change is saved. Changing this value in your `project.config.ts` can dramatically speed up the TypeScript compilation task.
 
 For example, setting `TYPED_COMPILE_INTERVAL=5;` means that a fully typed compile will be performed when running `npm start`. Then, the next 5 changes will trigger a *cached, typeless* compilation (using `gulp-cached` and `isolatedModules`). The next compile will be a fully typed compile, then 5 more typeless compiles, and so on.
 
