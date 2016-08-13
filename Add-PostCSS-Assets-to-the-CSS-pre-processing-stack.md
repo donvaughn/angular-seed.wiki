@@ -1,4 +1,4 @@
-In his example we'll show how you can add `postcss-assets` to the `angular2-seed`. PostCSS Assets is an asset manager for CSS. It isolates stylesheets from environmental changes, gets image sizes and inlines files.
+In this example, we'll show how you can add `postcss-assets` to `angular2-seed`. PostCSS Assets is an asset manager for CSS. It isolates stylesheets from environmental changes, gets image sizes and inlines files.
 
 1. Install the npm dependency.
 
@@ -12,7 +12,7 @@ In his example we'll show how you can add `postcss-assets` to the `angular2-seed
   node_modules/.bin/typings search --ambient postcss-assets
   ```
 
-  Most likely you will see `No results found searching ambient definitions` as a response. Well yeah, that's a boomer, as of now we have to write it ourselves. Create `postcss-assets.d.ts` file under `/tools/manual_typings` with this content:
+  You'll most likely see `No results found searching ambient definitions` as a response. Well yeah, that's a bummer, as of now we have to write it ourselves. Create `postcss-assets.d.ts` file under `/tools/manual_typings` with this content:
   ``` js
 declare module 'postcss-assets' {
 
