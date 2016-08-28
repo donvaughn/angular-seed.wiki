@@ -2,7 +2,7 @@ The `angular2-seed` provides you the base for your applications. It deals with a
 
 ## Application logic
 
-The entire application logic should be placed inside of the `src` directory. Once you clone the seed project, you'll find our that it includes a basic application which shows how the individual code units could be wired together. In order to add your application specific logic/layout you can modify the existing components and/or create new ones.
+The entire application logic should be placed inside of the `src` directory. Once you clone the seed project, you'll find out that it includes a basic application which shows how the individual code units could be wired together. In order to add your application specific logic/layout you can modify the existing components and/or create new ones.
 
 At the moment there's work in progress on a [CLI tool](https://github.com/mgechev/angular-cli) which will help you with scaffolding and generating of the skeletons of your new components, routes, directives, components, services (similar to angular-cli). However, the CLI tool is in early stage of design so at the moment we recommend you to create your files manually and place them in the correct folders, depending on your application. For sample directory structure and guidelines, you can take a look at the [Angular 2 Style Guide](https://angular.io/styleguide).
 
