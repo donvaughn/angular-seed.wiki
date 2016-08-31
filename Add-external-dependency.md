@@ -71,7 +71,7 @@ constructor() {
 
 The above lines add a property named `angular2-jwt` to the sets of properties in two CONFIG objects used by SystemJS (development environment).
 
-3) In `main.ts`, add the required dependency injection support. For `angular2-jwt` we typically need to inject `AuthHttp` (remember to import HTTP_PROVIDERS too!):
+3) In `main.ts` (or in `app.module.ts` if using RC5/NgModule), add the required dependency injection support. For `angular2-jwt` we typically need to inject `AuthHttp` (remember to import HTTP_PROVIDERS too!):
 
 ```ts
     import {Http, HTTP_PROVIDERS} from '@angular/http';
