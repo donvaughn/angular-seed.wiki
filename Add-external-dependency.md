@@ -89,6 +89,7 @@ The above lines add a property named `angular2-jwt` to the sets of properties in
       }),
     ]);
 ```
+_Step 3 is needed only if adding some kind of angular-2 extension (most probably a Service)._
 
 4) Usage example:
 
