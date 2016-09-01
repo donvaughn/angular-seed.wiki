@@ -1,11 +1,6 @@
 # Enabling SASS support
 
-This guide describes how to enable the SASS suppport.
-
-## Preconditions
-
-- Make sure you have integrated the changes of commit https://github.com/mgechev/angular2-seed/commit/e71cba7f6b6434e7dcff76af726185cd9fe9ec86 into your local fork/repository 
-- Make sure you have run `$ npm install` afterwards (to install the newly defined `devDependencies`)
+This guide describes how to enable the SASS support.
 
 ## How to enable SASS support
 
