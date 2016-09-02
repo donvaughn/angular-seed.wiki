@@ -15,4 +15,4 @@ This guide describes how to enable the SASS support.
   * `$ npm run build.[dev|e2e|prod|test] -- --scss`
   * `$ npm run serve.[dev|e2e|prod|test] -- --scss`
 
-For a permanent enablement, set the `ENABLE_SCSS` config value to `true` in either `seed.config.ts` or `project.config.ts` (*Note* Currently there is still an issue when overriding through `project.config.ts` https://github.com/mgechev/angular2-seed/issues/954 so at that point it is preferable to set the config value within `seed.config.ts`)
+For a permanent enablement, set the `ENABLE_SCSS` config value to `true` in either `seed.config.ts` or `project.config.ts`.
