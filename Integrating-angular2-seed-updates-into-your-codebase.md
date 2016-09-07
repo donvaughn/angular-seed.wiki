@@ -19,3 +19,5 @@ $ mv ./src/client_backup ./src/client
 ```
 
 After that you need to resolve the merge conflicts (if any) and you're ready to go!
+You can see pending merges in console like this:
+$ grep --exclude-dir=node_modules -r . -e "<<<<<<< HEAD"
