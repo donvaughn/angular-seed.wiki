@@ -48,7 +48,31 @@ PLUGIN_CONFIGS: any = {
   //...
 ```
 
-and place it in the project config. But first, we need to change a few things here:
+and place it in the project config:
+
+```ts
+export class ProjectConfig extends SeedConfig {
+  constructor() {
+    this.PLUGIN_CONFIGS['browser-sync'] = {
+      middleware: [require('connect-history-api-fallback')({ index: `${this.APP_BASE}index.html` })],
+      port: this.PORT,
+      startPath: this.APP_BASE,
+      open: argv['b'] ? false : true,
+      injectChanges: false,
+      server: {
+        baseDir: `${this.DIST_DIR}/empty/`,
+        routes: {
+          [`${this.APP_BASE}${this.APP_SRC}`]: this.APP_SRC,
+          [`${this.APP_BASE}${this.APP_DEST}`]: this.APP_DEST,
+          [`${this.APP_BASE}node_modules`]: 'node_modules',
+          [`${this.APP_BASE.replace(/\/$/, '')}`]: this.APP_DEST
+        }
+      };
+  }
+}
+```
+
+But first, we need to change a few things here:
 
 1. Move the top-level middleware property inside the server property.
 2. Then, add the proxy as first middleware before the _connect-history-api-fallback_.
@@ -56,40 +80,34 @@ and place it in the project config. But first, we need to change a few things he
 Place the following snippet right after the `super()` call in the `constructor()`:
 
 ```javascript
-PLUGIN_CONFIGS: any = {
-  /**
-   * The BrowserSync configuration of the application.
-   * The default open behavior is to open the browser. To prevent the browser from opening use the `--b`  flag when
-   * running `npm start` (tested with serve.dev).
-   * Example: `npm start -- --b`
-   * @type {any}
-   */
-  'browser-sync': {
-    middleware: [
-      proxy({
-        protocol: 'http:',
-        hostname: 'localhost',
-        port: 8080,
-        pathname: '/api',
-        route: '/api'
-      }),
-      require('connect-history-api-fallback')({index: `${this.APP_BASE}index.html`})
-    ],
-    port: this.PORT,
-    startPath: this.APP_BASE,
-    open: argv['b'] ? false : true,
-    injectChanges: false,
-    server: {
-      baseDir: `${this.DIST_DIR}/empty/`,
-      routes: {
-        [`${this.APP_BASE}${this.APP_SRC}`]: this.APP_SRC,
-        [`${this.APP_BASE}${this.APP_DEST}`]: this.APP_DEST,
-        [`${this.APP_BASE}node_modules`]: 'node_modules',
-        [`${this.APP_BASE.replace(/\/$/, '')}`]: this.APP_DEST
-      }
-    }
-  },
- //...
+export class ProjectConfig extends SeedConfig {
+  constructor() {
+    this.PLUGIN_CONFIGS['browser-sync'] = {
+      middleware: [
+        proxy({
+          protocol: 'http:',
+          hostname: 'localhost',
+          port: 8080,
+          pathname: '/api',
+          route: '/api'
+        }),
+        require('connect-history-api-fallback')({index: `${this.APP_BASE}index.html`})
+      ],
+      port: this.PORT,
+      startPath: this.APP_BASE,
+      open: argv['b'] ? false : true,
+      injectChanges: false,
+      server: {
+        baseDir: `${this.DIST_DIR}/empty/`,
+        routes: {
+          [`${this.APP_BASE}${this.APP_SRC}`]: this.APP_SRC,
+          [`${this.APP_BASE}${this.APP_DEST}`]: this.APP_DEST,
+          [`${this.APP_BASE}node_modules`]: 'node_modules',
+          [`${this.APP_BASE.replace(/\/$/, '')}`]: this.APP_DEST
+        }
+      };
+  }
+}
 ```
 
 This configuration will proxy all requests starting with /api (route-property) to another server on localhost:8080/api.
