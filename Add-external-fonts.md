@@ -20,11 +20,11 @@ export class ProjectConfig extends SeedConfig {
 
   ```ts
 import * as gulp from 'gulp';
-import {FONTS_SRC, FONTS_DEST} from '../../config';
+import Config from '../../config';
 
 export = () => {
-  return gulp.src(FONTS_SRC)
-        .pipe(gulp.dest(FONTS_DEST));
+  return gulp.src(Config.FONTS_SRC)
+        .pipe(gulp.dest(Config.FONTS_DEST));
 };
   ```
 
