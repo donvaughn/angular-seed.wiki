@@ -21,10 +21,6 @@ npm install --save angularfire2 firebase @types/request @types/firebase
 ]
 ```
 
-```bash
-typings install file:node_modules/angularfire2/firebase3.d.ts --save --global
-```
-
 3) In `tools/config/project.config.ts`, inside the ProjectConfig constructor:
 
 ```ts
