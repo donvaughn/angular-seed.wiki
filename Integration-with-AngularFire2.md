@@ -3,10 +3,23 @@ This page shows how to integrate angularfire2 (angularfire2@2.0.0-beta.2 & fireb
 1) Install angularfire2 and firebase:
 
 ```bash
-npm install --save angularfire2 firebase
+npm install --save angularfire2 firebase @types/request @types/firebase
 ```
 
-2) Install typings for firebase (angular2fire currently relies on the firebase3.d.ts file for typings):
+2) Declare the types for the dependencies in `src/client/tsconfig.json`:
+
+```json
+"types": [
+  "firebase",
+  "angularfire2",
+  "core-js",
+  "express",
+  "jasmine",
+  "node",
+  "protractor",
+  "systemjs"
+]
+```
 
 ```bash
 typings install file:node_modules/angularfire2/firebase3.d.ts --save --global
@@ -20,16 +33,8 @@ constructor() {
     this.SYSTEM_CONFIG_DEV.paths['firebase'] =
       `${this.APP_BASE}node_modules/firebase/firebase`;
 
-    this.SYSTEM_CONFIG_DEV.paths['angularfire2'] =
-      `${this.APP_BASE}node_modules/angularfire2/angularfire2`;
-
     this.SYSTEM_BUILDER_CONFIG.packages['firebase'] = {
         main: 'firebase.js',
-        defaultExtension : 'js'
-    };
-
-    this.SYSTEM_BUILDER_CONFIG.packages['angularfire2'] = {
-        main: 'angularfire2.js',
         defaultExtension : 'js'
     };
 
