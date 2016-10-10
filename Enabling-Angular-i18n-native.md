@@ -11,8 +11,8 @@ import { TranslationProviders } from './i18n.providers';
 
 let TP = new TranslationProviders();
 TP.getTranslationFile().then((providers: any) => {
-  const options: any = { providers };
-  platformBrowserDynamic().bootstrapModule(AppModule, options);
+     const options: any = { providers };
+     platformBrowserDynamic().bootstrapModule(AppModule, options);
 });
 
   ``` 
@@ -64,16 +64,16 @@ let locale: string = localStorage.getItem('lang') || 'en-US';
 
    ```ts
 export class NavbarComponent {
-  public lang: string;
+     public lang: string;
 
-  public constructor () {
-    this.lang = localStorage.getItem('lang') || 'en-US';
-  }
+     public constructor () {
+       this.lang = localStorage.getItem('lang') || 'en-US';
+     }
 
-  public selectLanguage = (lang: string) => {
-    localStorage.setItem('lang', lang);
-    window.location.href = '/';
-  }
+     public selectLanguage = (lang: string) => {
+       localStorage.setItem('lang', lang);
+       window.location.href = '/';
+     }
 }
    ```
 
