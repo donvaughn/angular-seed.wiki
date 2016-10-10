@@ -84,7 +84,18 @@ export class NavbarComponent {
 <a (click)="selectLanguage('en-US')" *ngIf="lang !== 'en-US'">English</a>
    ```
 
-5. Known issues
+5. Compiling for AoT
+
+   While JiT does not require any action to compile a multilingual application, AoT is different. One needs to generate one package per language using the following command (example for french) :
+
+   ```Bash
+
+$ npm run build.prod.exp -- --lang fr
+   ```
+
+   > At the moment, the compiler will only recognize files stored in `src/client/assets/locale/messages.xx.xlf`.
+
+6. Known issues
 
    #### A. Translation break at runtime in production environment
    *Issue:* When the compiler scans for i18n elements, it also gives a specific id to the translatable field. This id is based on the content and the formatting of the field. When building, the `build.prod` task will mangle the text nodes which result in creating different ids between dev and prod environment. This issue should disappear with AoT.
