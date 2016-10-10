@@ -1,5 +1,7 @@
 Using Angular i18n native module can be tricky. This guide intends to help you enable i18n with the seed and deal with common problems related to internationalization in Angular.
 
+0. Uncomment `src/client/app/i18n.providers`.
+
 1. Enable i18n in the seed
 
   Open `main.ts` located at `src/client/app` and uncomment the following lines : 
