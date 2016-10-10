@@ -11,5 +11,3 @@ npm run test.watch
 # You can raise the maximum of file descriptors by running the command below:
 ulimit -n 10480
 ```
-
-(currently there is a [bug](https://github.com/mgechev/angular2-seed/issues/720) which causes karma to run only once)
