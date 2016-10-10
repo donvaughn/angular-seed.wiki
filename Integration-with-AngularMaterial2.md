@@ -1,1 +1,0 @@
-This page shows how to integrate angular2-material into the seed.
