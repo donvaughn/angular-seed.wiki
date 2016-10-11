@@ -110,12 +110,12 @@ $ npm run build.prod.exp -- --lang fr
    *Solution:* Make sure `i18n.providers.ts` data is correct (translation filenames and translations folder).
 
 
-> More information about `I18nSelectPipe` and `I18nPluralPipe` to come.
-
 7. In order to allow `ng-xi18n` find the application, in `tools/tasks/project` create file called: `app.through.ts` with the following content:
 
    ```ts
    import '../../../src/client/app/main';
    ```
+
+> More information about `I18nSelectPipe` and `I18nPluralPipe` to come.
 
 That's all folks. This guide helped through the process of enabling i18n native.
