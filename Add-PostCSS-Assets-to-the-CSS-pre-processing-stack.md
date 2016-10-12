@@ -41,10 +41,10 @@ import * as assets from 'postcss-assets';
 ...
 const processors = [
   autoprefixer({
-    browsers: BROWSER_LIST
+    browsers: Config.BROWSER_LIST
   }),
   assets({
-    basePath: APP_DEST,
+    basePath: Config.APP_DEST,
     loadPaths: [join('assets', '**', '*')]
   })
 ];
@@ -54,7 +54,7 @@ const processors = [
 4. Open `toolbar.component.css` and edit it like this:
 
   ```css
-more {
+.more {
   /* notice we use resolve and we don't have to specify the exact path of the image */
   background: resolve("more.svg");
   float: right;
