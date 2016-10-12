@@ -8,7 +8,7 @@ In this example, we'll show how you can add `postcss-assets` to `angular2-seed`.
 
 2. If you are not familiar with typings read [this](http://www.typescriptlang.org/Handbook#modules-working-with-other-javascript-libraries). Let's, create an external type definition because `postcss-assets` doesn't come with one and we use TypeScript.
   ```bash
-  npm install @types/postcss-assets --save-deev
+  npm install @types/postcss-assets --save-dev
   ```
 
 Most likely `npm` will not find this module. Well yeah, that's a bummer, as of now we have to write it ourselves. Create `postcss-assets.d.ts` file under `/tools/manual_typings` with this content:
