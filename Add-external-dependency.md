@@ -139,7 +139,7 @@ To support the new library for testing the Karma dependencies will need to be up
       { pattern: 'node_modules/systemjs/dist/system-polyfills.js', included: false, watched: false }, // PhantomJS2 (and possibly others) might require it
       { pattern: 'node_modules/angular2-jwt/**/*.js', included: false, watched: false },
 ```
-In addition, an alias for the import path must be set in test-main.js:
+In addition, an alias for the import path must be set in test-config.js:
 ```javascript
 System.config({
   baseURL: '/base/',
