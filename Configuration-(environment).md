@@ -11,7 +11,7 @@ An application needs to setup different configurations, such as for different de
         private webServiceURL: string = Config.WEBSERVICEURL;
 4. Run node server using configuration
 
-        npm start --config-env test
+        npm start -- --config-env test
 5. Observe the values
   * By default the Configuration object is printed to the console when the application starts
 5. Adjust build to use configurations
