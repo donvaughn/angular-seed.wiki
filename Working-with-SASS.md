@@ -18,8 +18,8 @@ This guide describes how to enable and work with SASS with the angular-seed.
 For a permanent enablement, set the `ENABLE_SCSS` config value to `true` in either `seed.config.ts` or `project.config.ts`.
 
 ### SCSS folder
-On the root of your project (ex: client/), create a new folder named `scss`. This folder will contain all of your scss scripts that you don't want to compile (ex: variables, mixins, abstract classes, etc...).
-I recommand you to adopt this king of structure :
+In the root of your project (ex: `client/`), create a new folder named `scss`. This folder will contain all of your scss scripts that you don't want to compile unless imported (ex: variables, mixins, abstract classes, etc...).
+I recommend you adopt a structure similar to this one :
 ```
 scss
 ├── colors.scss      <- contains all of your colors variables
@@ -29,16 +29,16 @@ scss
 └── main.scss        <- import variables.scss and contains all the css
 ```
 
-Keep the `css`directory and put inside the scss files that you want to compile. I recommand you to create a single new file named `main.scss` which will just import the necessaries scss files to compile. It's the entry point and fasten compilation.
+Keep the `css` directory and place the scss files that you want to compile inside. I recommend you create a single new file named `main.scss` which will just import the necessary scss files to compile. This will act as an entry point and will decrease compilation time.
 
 ```scss
 @import '../scss/main';
 ```
 
-You can change this directory's name with the variable ```SCSS_SRC = `${this.APP_SRC}/scss`;``` into project.config.ts
+You can change this directory's name with the variable ```SCSS_SRC = `${this.APP_SRC}/scss`;``` in project.config.ts
 
 ### App folder
-Your app folder must contain all of your angular components. If a component require a style, simply create a scss file with its name (ex: home.component.scss).
+Your app folder must contain all of your angular components. If a component require a style, simply create a scss file with its name (ex: `home.component.scss`).
 
 Then, you could import your variables and write your css:
 ```scss
