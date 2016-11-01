@@ -2,7 +2,6 @@
 
  ```bash
  npm install --save primeng
- npm install --save primeui
  npm install --save font-awesome
  ```
 
