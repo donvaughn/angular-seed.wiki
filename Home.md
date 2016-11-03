@@ -26,7 +26,7 @@ Currently known issues are tracked in this article: [Known Issues](https://githu
 
 ## Customizing `angular2-seed` configuration
 
-- [Enabling SASS support](https://github.com/mgechev/angular2-seed/wiki/Enabling-SASS-support)
+- [Enabling SASS support](https://github.com/mgechev/angular-seed/wiki/Working-with-SASS)
 - [Enabling Angular i18n native](https://github.com/mgechev/angular-seed/wiki/Enabling-Angular-i18n-native)
 - [Add a Proxy to browsersync](https://github.com/mgechev/angular2-seed/wiki/Add-a-Proxy-to-browsersync)
 - [Speed up the build on Windows](https://github.com/mgechev/angular2-seed/wiki/Speed-up-the-build-on-Windows)
