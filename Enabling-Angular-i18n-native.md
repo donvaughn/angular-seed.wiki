@@ -33,7 +33,13 @@ TP.getTranslationFile().then((providers: any) => {
 
   > WARNING: translatable fields are ids based. Since the ids is based on the content of the element (formatting and text), make sure to avoid any breaking returns, empty lines, etc. If so, the translation will break when the application is mangled for production.
 
-3. Generate your XLF base file
+3. In order to allow `ng-xi18n` find the application, in `tools/tasks/project` create file called: `app.through.ts` with the following content:
+
+   ```ts
+   import '../../../src/client/app/main';
+   ```
+
+4. Generate your XLF base file
 
   In the command line, run the following command:
 
@@ -45,7 +51,7 @@ $ npm run i18n
 
    > By convention, we respect the ISO 3166-1 alpha-2 2 letter country code names.
 
-4. Manage the application language from the client
+5. Manage the application language from the client
 
    Open `i18n.providers.ts` located at `src/client/app`, this is where you will set the way you want to deal with languages, there is no default but a `noProviders` callback is local language is `undefined`.
 
@@ -86,7 +92,7 @@ export class NavbarComponent {
 <a (click)="selectLanguage('en-US')" *ngIf="lang !== 'en-US'">English</a>
    ```
 
-5. Compiling for AoT
+6. Compiling for AoT
 
    While JiT does not require any action to compile a multilingual application, AoT is different. One needs to generate one package per language using the following command (example for french) :
 
@@ -97,7 +103,7 @@ $ npm run build.prod.exp -- --lang fr
 
    > At the moment, the compiler will only recognize files stored in `src/client/assets/locale/messages.xx.xlf`.
 
-6. Known issues
+7. Known issues
 
    #### A. Translation break at runtime in production environment
    *Issue:* When the compiler scans for i18n elements, it also gives a specific id to the translatable field. This id is based on the content and the formatting of the field. When building, the `build.prod` task will mangle the text nodes which result in creating different ids between dev and prod environment. This issue should disappear with AoT.
@@ -109,12 +115,6 @@ $ npm run build.prod.exp -- --lang fr
 
    *Solution:* Make sure `i18n.providers.ts` data is correct (translation filenames and translations folder).
 
-
-7. In order to allow `ng-xi18n` find the application, in `tools/tasks/project` create file called: `app.through.ts` with the following content:
-
-   ```ts
-   import '../../../src/client/app/main';
-   ```
 
 > More information about `I18nSelectPipe` and `I18nPluralPipe` to come.
 
