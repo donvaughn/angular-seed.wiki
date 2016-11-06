@@ -49,3 +49,25 @@ Then, you could import your variables and write your css:
   color: $color-red; // ex: imported from variables.scss
 }
 ```
+
+#### Reference a SASS stylesheet from a component
+To reference stylesheet `home.component.scss` from component `home.component.ts`, add `home.component.css` (※ Notice we use 'css,' not 'scss') to `home.component.ts`'s `styleUrls` array.
+
+###### Example:
+
+```
+home
+├── home.component.scss
+├── home.component.html
+└── home.component.ts
+```
+
+```typescript
+// home.component.ts
+@Component({
+    moduleId: module.id,
+    selector: 'my-home',
+    templateUrl: 'home.component.html',
+    styleUrls: ['home.component.css']
+})
+```
