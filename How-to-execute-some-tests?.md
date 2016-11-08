@@ -1,5 +1,6 @@
 ### 1 - You can run 
 npm test -- --files **/about.component.spec*
+
 npm test -- --files **/myapp/**/*.spec*
 
 
