@@ -68,3 +68,6 @@ export const CONFIG = Object.assign(BASE_CONFIG, ENV_CONFIG['<%= ENV %>']);
 ```
 Later you can configure a provider on `bootstrap` or top-level component level which uses the exported `CONFIG` object.
 ***
+
+*How to execute some test?*(https://github.com/mgechev/angular-seed/wiki/How-to-execute-some-tests%3F).
+https://github.com/mgechev/angular-seed/wiki/How-to-execute-some-tests%3F
