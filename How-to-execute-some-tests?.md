@@ -5,7 +5,7 @@ npm test -- --files **/myapp/**/*.spec*
 
 ### 2 - You can modify your test and add letter f in describe function or in it funcion like this:
 
-### funtion describe example
+_funtion describe example_
 
 export function main() {
   fdescribe('gera-gitacao-itbi.spec', () => {
@@ -19,7 +19,7 @@ export function main() {
 }
 
 
-### funtion it example
+_funtion it example_
 
 export function main() {
   describe('gera-gitacao-itbi.spec', () => {
