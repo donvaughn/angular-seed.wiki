@@ -1,7 +1,11 @@
-`npm test -- --files **/about.component.spec*`
-`npm test -- --files **/myapp/**/*.spec*`
+### 1 - You can run 
+npm test -- --files **/about.component.spec*
+npm test -- --files **/myapp/**/*.spec*
 
-or modifi your test and add f in describe function  or f in it funcion like this:
+
+### 2 - You can modify your test and add letter f in describe function or in it funcion like this:
+
+### funtion describe example
 
 export function main() {
   fdescribe('gera-gitacao-itbi.spec', () => {
@@ -15,7 +19,7 @@ export function main() {
 }
 
 
-or
+### funtion it example
 
 export function main() {
   describe('gera-gitacao-itbi.spec', () => {
