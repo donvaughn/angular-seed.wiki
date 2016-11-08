@@ -1,7 +1,7 @@
 ### 1 - You can run 
-npm test -- --files **/about.component.spec*
+`npm test -- --files **/about.component.spec*`
 
-npm test -- --files **/myapp/**/*.spec*
+`npm test -- --files **/myapp/**/*.spec*`
 
 
 ### 2 - You can modify your test and add letter f in describe function or in it funcion like this:
