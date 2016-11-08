@@ -9,7 +9,9 @@
 _funtion describe example_
 
 export function main() {
+
   fdescribe('gera-gitacao-itbi.spec', () => {
+
     beforeEach(() => {
     });
 
@@ -23,7 +25,9 @@ export function main() {
 _funtion it example_
 
 export function main() {
+
   describe('gera-gitacao-itbi.spec', () => {
+
     beforeEach(() => {
     });
 
