@@ -1,3 +1,5 @@
+PrimeNG is a collection of rich UI components for Angular 2. PrimeNG is a sibling of the popular JavaServer Faces Component Suite, PrimeFaces.
+
 1. Add the NPM packages
 
  ```bash
