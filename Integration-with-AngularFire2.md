@@ -29,7 +29,7 @@ constructor() {
     // Add Firebase configuration to SystemJS
     this.addPackageBundles({
       name: 'firebase',
-      path: 'node_modules/firebase/firebase',
+      path: 'node_modules/firebase/firebase.js',
       packageMeta: {
         main: 'firebase.js',
         defaultExtension: 'js'
