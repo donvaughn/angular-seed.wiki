@@ -5,17 +5,19 @@ This guide describes how to enable and work with SASS with the angular-seed.
 ### How to enable SASS support
 
 1. Rename **all** of your `*.css` files to `*.scss`. 
-  * If you are using MacOS, install rename with [homebrew](http://brew.sh/) (`brew install rename`)
+  * If you are using MacOS, install `rename` with [homebrew](http://brew.sh/) (`brew install rename`)
   * `cd src`
   * `find . -name "*.css" -exec rename 's/\.css$/.scss/' '{}' \;`. All *css* files in the current folder will be renamed to *scss* recursively
   * `find . -name "*.css" -exec rm '{}' \;`. All .css files will be deleted
  
 2. Set the `ENABLE_SCSS` config value to `true` during a `build` or `serve` task:
-  * `$ npm start -- --scss`
-  * `$ npm run build.[dev|e2e|prod|test] -- --scss`
-  * `$ npm run serve.[dev|e2e|prod|test] -- --scss`
+  * `$ ENABLE_SCSS=1 npm start`
+  * `$ ENABLE_SCSS=true npm run build.[dev|e2e|prod|test]`
+  * `$ ENABLE_SCSS=1 npm run serve.[dev|e2e|prod|test]`
 
-For a permanent enablement, set the `ENABLE_SCSS` config value to `true` in either `seed.config.ts` or `project.config.ts`.
+**※ Note:** The `--scss` flag has been replaced by the `ENABLE_SCSS` environment variable for reasons described in [commit 5d7e5db](https://github.com/mgechev/angular-seed/commit/5d7e5dbc6544d8914e302da8244d1875b3330e34). For backwards compatibility, the `--scss` flag has not been removed; however, angular-seed users are encouraged to do either of the following in order to enable SASS support:
+- Prefix your npm run-script commands with `ENABLE_SCSS=1` or `ENABLE_SCSS=true` as in the above examples.
+- For a permanent enablement, set the `ENABLE_SCSS` config value to `true` in either `seed.config.ts` or `project.config.ts`. To reduce merge conflicts when merging the most recent angular-seed commits with your local project, use `project.config.ts`.
 
 ### SCSS folder
 In the root of your project (ex: `client/`), create a new folder named `scss`. This folder will contain all of your scss scripts that you don't want to compile unless imported (ex: variables, mixins, abstract classes, etc...).
