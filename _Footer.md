@@ -1,1 +1,1 @@
-angular2-seed
+angular-seed
