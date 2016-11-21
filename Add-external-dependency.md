@@ -58,18 +58,14 @@ npm install --save angular2-jwt
 2) In `tools/config/project.config.ts`, inside the `ProjectConfig` class:
 
 ```ts
-constructor() {
 
-    this.SYSTEM_CONFIG_DEV.paths['angular2-jwt'] =
-      `${this.APP_BASE}node_modules/angular2-jwt/angular2-jwt`;
-
-    this.SYSTEM_BUILDER_CONFIG.packages['angular2-jwt'] = {
-        main: 'angular2-jwt.js',
-        defaultExtension : 'js'
-    }
+    this.NPM_DEPENDENCIES = [
+      ...this.NPM_DEPENDENCIES,
+    {src: 'jangular2-jwt/dist/angular2-jwt.js', inject: 'libs'},
+    ];
 ```
 
-The above lines add a property named `angular2-jwt` to the sets of properties in two CONFIG objects used by SystemJS (development environment).
+The above lines add a property named `angular2-jwt` to the sets of properties.
 
 3) In `main.ts` (or in `app.module.ts` if using RC5/NgModule), add the required dependency injection support. For `angular2-jwt` we typically need to inject `AuthHttp` (remember to import HTTP_PROVIDERS too!):
 
