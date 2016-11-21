@@ -19,6 +19,7 @@ npm install --save @angular/material
        main: 'index.js',
        defaultExtension: 'js'
      }
+   });
 ```
 #### 4. Import the Angular Material NgModule.
 ```
