@@ -61,7 +61,7 @@ npm install --save angular2-jwt
 
     this.NPM_DEPENDENCIES = [
       ...this.NPM_DEPENDENCIES,
-    {src: 'jangular2-jwt/dist/angular2-jwt.js', inject: 'libs'},
+    {src: 'angular2-jwt/dist/angular2-jwt.js', inject: 'libs'},
     ];
 ```
 
