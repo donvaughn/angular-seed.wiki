@@ -19,6 +19,9 @@ TP.getTranslationFile().then((providers: any) => {
 
   ``` 
 
+  > NOTE: Be sure to uncomment options so it is passed as the second parameter to bootstrapModule().
+
+
 2. The i18n attribute
 
   The i18n attribute is the way Angular determines what content is to translate. It also helps the compiler-cli to generate the XLF file. For example:
