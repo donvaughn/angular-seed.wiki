@@ -28,7 +28,7 @@ export = () => {
 };
   ```
 
-3. In `gulpfile.ts`
+3. In `gulpfile.ts` (or in `seed.tasks.json` for newer versions of the Seed)
 
   ```ts
 // Build dev.
