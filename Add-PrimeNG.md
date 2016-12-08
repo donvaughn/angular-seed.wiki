@@ -43,3 +43,39 @@ PrimeNG is a collection of rich UI components for Angular 2. PrimeNG is a siblin
  }
  ...
  ```
+
+5. Ensure that images referenced by the PrimeNG theme CSS are copied to `dist/prod/css/images` by **production build**
+
+ Production build bundles all CSS files used by your app into `dist/prod/css/main.css`. Any images (e.g. 
+ `background-image`) referenced by your PrimeNG theme CSS must be available in `dist/prod/css/images`.
+
+ Add the following to `project.config.ts`:
+
+ ```
+  PRIME_NG_THEME = '<theme-name>';
+  CSS_IMAGE_DEST = `${this.CSS_DEST}/images`;
+  CSS_IMAGE_SRC = [
+    'node_modules/primeng/resources/themes/' + this.PRIME_NG_THEME + '/images/**'
+  ];
+ ```
+ Create new task `build.css_images.ts` in `tools/tasks/project` with the following code:
+ ```
+import * as gulp from 'gulp';
+import Config from '../../config';
+
+export = () => {
+    return gulp.src(Config.CSS_IMAGE_SRC)
+        .pipe(gulp.dest(Config.CSS_IMAGE_DEST));
+};
+ ```
+ Modify `seed.tasks.json` to include the new task in the production build:
+ ```
+  "build.prod": [
+ ...
+    "build.assets.prod",
+    "build.fonts",
+    "build.css_images",  //<< new task
+    "build.html_css",
+ ...
+  ],
+ ```
