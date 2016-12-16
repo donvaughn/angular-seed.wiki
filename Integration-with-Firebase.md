@@ -60,11 +60,11 @@ import * as firebase from "firebase";
 export class AppComponent {
   constructor() {
   	const firebaseConfig = {
-	    apiKey: "AIzaSyCyZ7hQF_ey2-7AbA-yaXRgarrjlyRZO_w",
-	    authDomain: "goengin-a784e.firebaseapp.com",
-	    databaseURL: "https://goengin-a784e.firebaseio.com",
-	    storageBucket: "goengin-a784e.appspot.com",
-	    messagingSenderId: "487579082978"
+	    apiKey: "xxx",
+	    authDomain: "xxx",
+	    databaseURL: "xxx",
+	    storageBucket: "xxx",
+	    messagingSenderId: "xxx"
 	}
 	firebase.initializeApp(firebaseConfig);
   }
