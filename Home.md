@@ -42,3 +42,4 @@ Currently known issues are tracked in this article: [Known Issues](https://githu
 - [Add Stylus and PostStylus support](https://github.com/mgechev/angular-seed/wiki/Add-Stylus-and-PostStylus-support)
 - [Integration with AngularFire2](https://github.com/mgechev/angular-seed/wiki/Integration-with-AngularFire2)
 - [Integration with AngularMaterial2](https://github.com/mgechev/angular-seed/wiki/Integration-with-AngularMaterial2)
+- [Integration with Firebase](https://github.com/mgechev/angular-seed/wiki/Integration-with-Firebase)
