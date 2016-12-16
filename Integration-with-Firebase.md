@@ -80,5 +80,8 @@ export class DataAccess {
    ...
 ```
 
-6) Example
+6) Example (Firebase Authentication)
+
 https://github.com/GoEngin/GoEnginO
+
+Demo: https://goengin-a784e.firebaseapp.com
