@@ -79,3 +79,6 @@ import * as firebase from "firebase";
 export class DataAccess {
    ...
 ```
+
+6) Example
+https://github.com/GoEngin/GoEnginO
