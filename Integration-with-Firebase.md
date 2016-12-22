@@ -8,12 +8,14 @@ npm install --save-dev @types/request@0.0.32
 ```
 
 - package.json will be
-```json
-"dependencies": {
-    ...
+```js
+[...]
+  "dependencies": {
+    [...]
     "firebase": "^3.6.4",
-    ...
-}
+    [...]
+  }
+[...]
 ```
 
 2) In `tools/config/project.config.ts`, inside the ProjectConfig constructor:
