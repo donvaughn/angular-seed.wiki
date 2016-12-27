@@ -14,7 +14,7 @@ npm install --save @angular/material
 ```
    this.addPackageBundles({
      name:'@angular/material',
-     path:'node_modules/@angular/material/material.umd.js',
+     path:'node_modules/@angular/material/bundles/material.umd.js',
      packageMeta:{
        main: 'index.js',
        defaultExtension: 'js'
