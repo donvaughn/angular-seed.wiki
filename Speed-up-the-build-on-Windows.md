@@ -3,7 +3,6 @@ The build of the project is entirely written in TypeScript. This requires compil
 There are significant slowdowns on windows which can be solved with pre-compilation:
 
 ```bash
-cd angular2-seed
 tsc --project tsconfig.json
 npm start
 ```
