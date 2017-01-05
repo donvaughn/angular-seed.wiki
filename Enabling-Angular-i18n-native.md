@@ -45,14 +45,17 @@ TP.getTranslationFile().then((providers: any) => {
 4. Generate your XLF base file
 
   In the command line, run the following command:
+  
 
   ```Bash
 $ npm run i18n
   ```
+   > NOTE: Errors may show when running the command. If the `messages.xlf` has been generated, was the process successful.
 
   This will generate a `messages.xlf` at the root directory. Move this file to your `locale` folder (default folder is set to `src/client/assets/locale`. Copy it and rename it such as messages.fr.xlf for french, messages.de.xlf for german, etc.
 
    > By convention, we respect the ISO 3166-1 alpha-2 2 letter country code names.
+
 
 5. Manage the application language from the client
 
