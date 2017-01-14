@@ -79,3 +79,66 @@ export = () => {
  ...
   ],
  ```
+
+
+6. Ensure that any theme fonts are also copied over to the build directory.
+
+  Add the following to `project.config.ts`:
+
+  ```
+  THEME_FONTS_DEST = `${this.APP_DEST}/css/fonts`;
+  THEME_FONTS_SRC = [
+      'node_modules/primeng/resources/themes/' + this.PRIME_NG_THEME + '/fonts/**',
+  ];
+
+  ```  
+
+  Create a new task file `tools/tasks/project/build.theme_fonts.ts`:
+
+  ```ts
+  import * as gulp from 'gulp';
+  import Config from '../../config';
+
+  export = () => {
+    return gulp.src(Config.THEME_FONTS_SRC)
+        .pipe(gulp.dest(Config.THEME_FONTS_DEST));
+  };
+  ```
+
+  In `seed.tasks.json`
+
+  ```ts
+  // Build dev.
+  gulp.task('build.dev', done =>
+    runSequence('clean.dev',
+                'tslint',
+                'build.assets.dev',
+                'build.fonts', 
+                'build.theme_fonts',    // Added task;
+                'build.js.dev',
+                'build.index.dev',
+                done));
+  // Build prod.
+  gulp.task('build.prod', done =>
+    runSequence('clean.prod',
+                'tslint',
+                'build.assets.prod',
+                'build.fonts',
+                'build.theme_fonts',    // Added task;
+                'build.html_css.prod',
+                'build.js.prod',
+                'build.bundles',
+                'build.bundles.app',
+                'build.index.prod',
+                done));
+  // Build test.
+  gulp.task('build.test', done =>
+    runSequence('clean.dev',
+                'tslint',
+                'build.assets.dev',
+                'build.fonts',
+                'build.theme_fonts',    // Added task;
+                'build.js.test',
+                'build.index.dev',
+                done));
+  ```
