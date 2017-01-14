@@ -14,7 +14,7 @@ PrimeNG is a collection of rich UI components for Angular 2. PrimeNG is a siblin
  See [this](https://github.com/mgechev/angular2-seed/wiki/Add-external-fonts) for a guide on how to add external fonts.
 
  ````ts
- FONTS_DEST = `${this.APP_DEST}/font-awesome/fonts`;
+ FONTS_DEST = `${this.APP_DEST}/fonts`;
 
  FONTS_SRC = ['node_modules/font-awesome/fonts/**'];
  ````
