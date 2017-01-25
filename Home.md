@@ -15,6 +15,8 @@ Howdy! Welcome to the angular-seed project! You can enjoy its features:
 - The article [Architecture and usage of angular-seed](https://github.com/mgechev/angular-seed/wiki/Architecture-and-usage-of-angular2-seed) provides a general overview of the seeds modules. It also gives an introduction to how make use of it in your own projects
 - The article [Integrating angular-seed updates into your codebase](https://github.com/mgechev/angular-seed/wiki/Integrating-angular-seed-updates-into-your-codebase) provides help on how to integrate the latest seed changes into your own code
 - The article [Continuous unit testing](https://github.com/mgechev/angular-seed/wiki/Continuous-unit-testing) describes how to make use of continuous unit testing
+- The article [How to dockerize your application] (http://www.dzurico.com/dockerize-angular-application) describe how build your application in a Docker container
+
 
 ## FAQ
 
