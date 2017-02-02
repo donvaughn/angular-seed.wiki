@@ -24,7 +24,7 @@ PrimeNG is a collection of rich UI components for Angular 2. PrimeNG is a siblin
  Replace `<theme-name>` with whatever theme from PrimeNG you want to use. See [this](https://github.com/mgechev/angular2-seed/wiki/Add-external-scripts-and-styles) for a guide on how to add external scripts and styles.
 
  ```ts
- { src: 'primeng/resources/primeng.min.css', inject: true },
+ { src: 'primeng/resources/primeng.css', inject: true },
  { src: 'primeng/resources/themes/<theme-name>/theme.css', inject: true },
  { src: 'font-awesome/css/font-awesome.min.css', inject: true },
  ```
