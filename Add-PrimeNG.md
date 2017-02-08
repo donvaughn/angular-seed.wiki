@@ -105,7 +105,7 @@ export = () => {
   };
   ```
 
-  In `seed.tasks.json`
+  In `gulpfile.ts`
 
   ```ts
   // Build dev.
