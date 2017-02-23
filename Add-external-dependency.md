@@ -8,7 +8,20 @@ In this example we'll show how you can add `angular2-jwt` to the `angular2-seed`
   npm install angular2-jwt --save
   ```
 
-2) Reference the dependency inside of any TypeScript file part of the project.
+2) In `tools/config/project.config.ts` add the following code in the constructor:
+
+  ```ts
+  // Add packages (e.g. angular2-jwt)
+  let additionalPackages: ExtendPackages[] = [{
+    name: 'angular2-jwt',
+    // Path to the package's bundle
+    path: 'node_modules/angular2-jwt/angular2-jwt'
+  }];
+
+  this.addPackagesBundles(additionalPackages);
+  ```
+
+3) Reference the dependency inside of any TypeScript file part of the project.
 
   Inside `src/client/app/+about/components/about.component.ts` use:
 
@@ -17,16 +30,6 @@ In this example we'll show how you can add `angular2-jwt` to the `angular2-seed`
   // ...
   console.log(jwt.AuthConfig);
   ```
-3) _Potentially restart the server: `control+c` > `npm start`, as hot module reloading may fail._
-
-```
-Could not find input file /Users/mharwood/projects/labs/angular-seed/angular2-seed/src/client/src/client/hot_loader_main.ts. This is probably an issue of gulp-typescript.
-Please report it at https://github.com/ivogabe/gulp-typescript/issues
-```
-
-
-
-***
 
 ## **Full Example:**
 
