@@ -31,10 +31,6 @@ In this example we'll show how you can add `angular2-jwt` to the `angular2-seed`
   console.log(jwt.AuthConfig);
   ```
 
-### Expect Console Output:
-
-![Console output results](http://i.imgur.com/jLjvrvm.png)
-
 ### Testing:
 To support the new library for testing the Karma dependencies will need to be updated in karma.conf.js:
 ```javascript
