@@ -69,8 +69,11 @@ $ npm run i18n
 ...
 
 // Define a way to retrieve the local information
-let locale: string = localStorage.getItem('lang') || 'en-US';
-
+try {
+        let locale: string = localStorage.getItem('lang') || 'en-US';
+} catch (e) {
+        // Handle any errors (e.g. "SecurityError: The operation is insecure." if client blocks cookies.)
+}
 ...
    ```
 
