@@ -69,10 +69,12 @@ $ npm run i18n
 ...
 
 // Define a way to retrieve the local information
+let locale: string;
 try {
-        let locale: string = localStorage.getItem('lang') || 'en-US';
+        locale = localStorage.getItem('lang') || 'en-US';
 } catch (e) {
         // Handle any errors (e.g. "SecurityError: The operation is insecure." if client blocks cookies.)
+        locale = 'en-US';
 }
 ...
    ```
@@ -84,11 +86,20 @@ export class NavbarComponent {
      public lang: string;
 
      public constructor () {
-       this.lang = localStorage.getItem('lang') || 'en-US';
+       try {
+         this.lang = localStorage.getItem('lang') || 'en-US';
+       } catch (e) {
+         // Handle any errors (e.g. "SecurityError: The operation is insecure." if client blocks cookies.)
+         this.lang = 'en-US';
+       }
      }
 
      public selectLanguage = (lang: string) => {
-       localStorage.setItem('lang', lang);
+       try {
+         localStorage.setItem('lang', lang);
+       } catch (e) {
+         // Handle any errors (e.g. "SecurityError: The operation is insecure." if client blocks cookies.)
+       }
        window.location.href = '/';
      }
 }
