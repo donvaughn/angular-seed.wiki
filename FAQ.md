@@ -35,6 +35,14 @@ In `project.config.ts` set your `SYSTEM_CONFIG` to:
     }
   };
 ```
+Update 16-Mar-2017: to get @ngrx/store to load correctly in the current version of the Seed project, the following was sufficient:
+
+```   
+    let additionalPackages: ExtendPackages[] = [
+      { name: '@ngrx/core', path: 'node_modules/@ngrx/core/bundles/core.min.umd.js' },
+      { name: '@ngrx/store', path: 'node_modules/@ngrx/store/bundles/store.min.umd.js' }
+    ];
+```
 
 ---
 
