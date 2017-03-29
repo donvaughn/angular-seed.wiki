@@ -1,6 +1,6 @@
 If you have an API Server running on a different port, you may want to proxy requests from you application to your api.
 
-You can do this by adding a middleware to browsersync. ([Shortcut](#shortcut))
+You can do this by adding a middleware to browsersync. ([Shortcut](https://browsersync.io/docs/options/#option-proxy))
 
 One way to do this is by installing the _proxy-middleware_.
 
