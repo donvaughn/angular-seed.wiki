@@ -4,7 +4,7 @@ Using Angular i18n native module can be tricky. This guide intends to help you e
 
 1. Enable i18n in the seed
 
-  Open `main.ts` located at `src/client/app` and uncomment the following lines : 
+Open `main.ts` located at `src/client/app` and uncomment the following lines : 
 
   ```ts
 import { TranslationProviders } from './i18n.providers';
@@ -59,13 +59,13 @@ $ npm run i18n
 
 5. Manage the application language from the client
 
-   Open `i18n.providers.ts` located at `src/client/app`, this is where you will set the way you want to deal with languages, there is no default but a `noProviders` callback is local language is `undefined`.
+Open `i18n.providers.ts` located at `src/client/app`, this is where you will set the way you want to deal with languages, there is no default but a `noProviders` callback is local language is `undefined`.
 
    > The seed lets you manage languages the way you want. Here is working example for you to try:
 
-   Replace the following lines from the `i18n.providers.ts` files:
+Replace the following lines from the `i18n.providers.ts` files:
 
-   ```ts
+  ```ts
 ...
 
 // Define a way to retrieve the local information
@@ -77,11 +77,11 @@ try {
         locale = 'en-US';
 }
 ...
-   ```
+  ```
 
-   To create the localStorage record, open `navbar.component.ts` located at `src/client/app/shared/navbar` and update the component such as:
+To create the localStorage record, open `navbar.component.ts` located at `src/client/app/shared/navbar` and update the component such as:
 
-   ```ts
+  ```ts
 export class NavbarComponent {
      public lang: string;
 
@@ -103,39 +103,37 @@ export class NavbarComponent {
        window.location.href = '/';
      }
 }
-   ```
+  ```
 
-   Finally, edit `navbar.component.html` and add the following lines in the `<nav>` element:
+Finally, edit `navbar.component.html` and add the following lines in the `<nav>` element:
 
-   ```html
+  ```html
 <a (click)="selectLanguage('fr')" *ngIf="lang !== 'fr'">Français</a>
 <a (click)="selectLanguage('en-US')" *ngIf="lang !== 'en-US'">English</a>
-   ```
+  ```
 
 6. Compiling for AoT
 
-   While JiT does not require any action to compile a multilingual application, AoT is different. One needs to generate one package per language using the following command (example for french) :
+While JiT does not require any action to compile a multilingual application, AoT is different. One needs to generate one package per language using the following command (example for french) :
 
-   ```Bash
-
+  ```Bash
 $ npm run build.prod.exp -- --lang fr
-   ```
+  ```
 
-   > At the moment, the compiler will only recognize files stored in `src/client/assets/locale/messages.xx.xlf`.
+  > At the moment, the compiler will only recognize files stored in `src/client/assets/locale/messages.xx.xlf`.
 
 7. Known issues
 
-   #### A. Translation break at runtime in production environment
-   *Issue:* When the compiler scans for i18n elements, it also gives a specific id to the translatable field. This id is based on the content and the formatting of the field. When building, the `build.prod` task will mangle the text nodes which result in creating different ids between dev and prod environment. This issue should disappear with AoT.
+  #### A. Translation break at runtime in production environment
+  *Issue:* When the compiler scans for i18n elements, it also gives a specific id to the translatable field. This id is based on the content and the formatting of the field. When building, the `build.prod` task will mangle the text nodes which result in creating different ids between dev and prod environment. This issue should disappear with AoT.
 
-   *Solution:* Make sure to keep your text inline.
+  *Solution:* Make sure to keep your text inline.
 
-   #### B. The language won't change
-   *Issue:* The language file cannot be found or the Translation for id="xxx" cannot be found.
+  #### B. The language won't change
+  *Issue:* The language file cannot be found or the Translation for id="xxx" cannot be found.
 
-   *Solution:* Make sure `i18n.providers.ts` data is correct (translation filenames and translations folder).
+  *Solution:* Make sure `i18n.providers.ts` data is correct (translation filenames and translations folder).
 
-
-> More information about `I18nSelectPipe` and `I18nPluralPipe` to come.
+  > More information about `I18nSelectPipe` and `I18nPluralPipe` to come.
 
 That's all folks. This guide helped through the process of enabling i18n native.
