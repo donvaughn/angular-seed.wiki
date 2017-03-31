@@ -2,7 +2,7 @@ If you have an API Server running on a different port, you may want to proxy req
 
 You can do this by adding a middleware such as [http-proxy-middleware](https://www.npmjs.com/package/http-proxy-middleware).
 
-To use http-proxy-middleware, You'll first need to install it:
+To use http-proxy-middleware, you'll first need to install it:
 
 ```bash
 npm install http-proxy-middleware --save-dev
@@ -13,7 +13,7 @@ Then open the file _tools/config/project.config.ts_.
 As the default browsersync config is defined in _tools/config/seed.config.ts_ we would extend it in our project specific settings (_tools/config/project.config.ts_):
 
 Override the PROXY_MIDDLEWARE configuration variable.
-The example blow will proxy all routes that begin with '/api' to a web api server running on port 5000:
+The example below will proxy all routes that begin with '/api' to a web api server running on port 5000:
 
 ```javascript
  /* Add proxy middleware */
