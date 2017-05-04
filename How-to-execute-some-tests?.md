@@ -1,38 +1,25 @@
-### 1 - You can run 
-`npm test -- --files **/about.component.spec*`
+First please note that all jasmine suites (_describe()_) have to be wrapped in a _main()_ function in _.spec.ts_ files.
 
-`npm test -- --files **/myapp/**/*.spec*`
+### Run a subset of _describe_ (suites)
 
+Prepend an **'f'** to each of the _describe_() you wish to include. All other elements not starting with 'f' will henceforth be ignored when running _npm test_:
 
-### 2 - You can modify your test and add letter f in describe function or in it funcion like this:
-
-_funtion describe example_
-
-export function main() {
-
-  fdescribe('gera-gitacao-itbi.spec', () => {
-
-    beforeEach(() => {
-    });
-
-    it('some test', () => {
-      `expect(...).toBe(...);
-    });
-  });
-}
+    export function main() {
+      fdescribe('my suite', () => {
+        beforeEach(() => {...});
+        it('my spec', () => {...});
+      });
+    }
 
 
-_funtion it example_
+### Run a subset of _it_ (specs)
 
-export function main() {
+Prepend an **'f'** to each of the _it_() you wish to include. All other elements not starting with 'f' will henceforth be ignored when running _npm test_:
 
-  describe('gera-gitacao-itbi.spec', () => {
+    export function main() {
+      describe('my suite', () => {
+        beforeEach(() => {...});
+        fit('my spec', () => {...});
+      });
+    }
 
-    beforeEach(() => {
-    });
-
-    fit('some test', () => {
-      expect(...).toBe(...);
-    });
-  });
-}
