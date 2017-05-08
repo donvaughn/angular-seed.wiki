@@ -51,6 +51,7 @@ Then, you could import your variables and write your css:
   color: $color-red; // ex: imported from variables.scss
 }
 ```
+※ Important note : avoid importing anything else than variables, mixins or abtract classes from your components unless you know what's your doing ! Moreover, avoid too to import files which are not in the `scss/` folder to improve performances. Without following this advices, you could create duplicate code (less optimization), or be confused why some files are not re-compiled in some case.
 
 #### Reference a SASS stylesheet from a component
 To reference stylesheet `home.component.scss` from component `home.component.ts`, add `home.component.css` (※ Notice we use 'css,' not 'scss') to `home.component.ts`'s `styleUrls` array.
